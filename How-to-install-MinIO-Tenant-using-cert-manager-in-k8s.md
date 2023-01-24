@@ -1,6 +1,6 @@
 ### Tested:
 
-* Tue Jan 24 2023 at 5:34 pm
+* Tue Jan 24 2023 at 5:34 pm Toronto Time
 
 ### Objective:
 
