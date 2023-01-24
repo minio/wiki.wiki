@@ -2,6 +2,10 @@
 
 Install MinIO Tenant using cert-manager in OpenShift
 
+### Tested:
+
+* Tue Jan 24 2023 at 6:45 pm Toronto Time
+
 ### Steps:
 
 1. Create cluster:
