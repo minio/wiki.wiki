@@ -1,1 +1,1 @@
-Welcome to the MinIO's wiki!
+For official docs visit https://docs.min.io
