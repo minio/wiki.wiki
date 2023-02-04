@@ -317,3 +317,29 @@ Do not run as root is true
 
 <img width="1840" alt="Screenshot 2023-02-04 at 10 35 30 AM" src="https://user-images.githubusercontent.com/6667358/216776045-c491ce67-bbfb-46c8-8f3a-3f63706c848d.png">
 
+### Things to expect:
+
+1. Tenant should get green color and initialized state:
+
+<img width="1840" alt="Screenshot 2023-02-04 at 10 41 30 AM" src="https://user-images.githubusercontent.com/6667358/216776358-961090b8-aed6-46e8-a6cf-9bbaf44790f1.png">
+
+2. These pods are expected in the tenant namespace, here I used default as the namespace:
+
+<img width="1840" alt="Screenshot 2023-02-04 at 10 41 44 AM" src="https://user-images.githubusercontent.com/6667358/216776370-0c90c70c-2d8c-4d4f-8eae-2bd24b2fae12.png">
+
+3. Kes pod, should look like below and it should be able to reach vault pod at `http://vault.default.svc.cluster.local:8200`, obviously that address and port will depend on your own vault pod or external vault from Hashicorp.:
+
+```
+Authenticating to Hashicorp Vault 'http://vault.default.svc.cluster.local:8200' ... 
+Endpoint: https://127.0.0.1:7373        https://10.244.3.2:7373       
+
+Admin:    _     [ disabled ]
+Auth:     off   [ any client can connect but policies still apply ]
+
+Keys:     Hashicorp Vault: http://vault.default.svc.cluster.local:8200
+
+CLI:      export KES_SERVER=https://127.0.0.1:7373
+          export KES_CLIENT_KEY=<client-private-key>   // e.g. $HOME/root.key
+          export KES_CLIENT_CERT=<client-certificate>  // e.g. $HOME/root.cert
+          kes --help
+```
