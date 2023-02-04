@@ -362,3 +362,24 @@ seal/unseal the Vault or re-authenticate.
 Unseal Key: uK8cxoVNYYcPtJim5Et18O1gAiEWJbZbwaaSVyFG3nQ=
 
 ```
+
+5. MinIO Logs should look like and bucket are accesible via mc clinet or Console UI:
+
+```
+Waiting for all MinIO sub-systems to be initialized.. lock acquired
+Automatically configured API requests per node based on available memory on the system: 119
+All MinIO sub-systems initialized successfully in 1.553276126s
+MinIO Object Storage Server
+Copyright: 2015-2023 MinIO, Inc.
+License: GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
+Version: RELEASE.2023-01-31T02-24-19Z (go1.19.4 linux/arm64)
+
+Status:         16 Online, 0 Offline. 
+API: https://minio.default.svc.cluster.local 
+Console: https://10.244.3.7:9443 https://127.0.0.1:9443  
+```
+
+<img width="1840" alt="Screenshot 2023-02-04 at 10 46 05 AM" src="https://user-images.githubusercontent.com/6667358/216776647-07520afb-0433-402d-9953-f96951702a09.png">
+
+### Test Server Side Encryption is actually working:
+
