@@ -1,3 +1,13 @@
+### Introduction:
+
+This wiki is just examples on how we test Server Side Encryption, lot of things can be improved and will be improved to make things much more clear for everyone. But in the meantime this is what we currently have and we really hope it helps people understand this a bit better when configuring! Happy reading 👍 
+
+### Objective:
+
+To show how to configure Server Side Encryption in MinIO for both types:
+
+1. `sse-s3` which is the easiest.
+2. `sse-kms` which requires a bit more of work to configure.
 
 ### Steps to configure `sse-s3`
 
