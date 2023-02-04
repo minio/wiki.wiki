@@ -383,3 +383,33 @@ Console: https://10.244.3.7:9443 https://127.0.0.1:9443
 
 ### Test Server Side Encryption is actually working:
 
+* This is for `SSE-KMS` also known as `Server Side Encryption KMS`:
+
+```sh
+root@ubuntu:/# mc encrypt set SSE-KMS "my-minio-key" myminio/encryption-bucket
+Auto encryption configuration has been set successfully for myminio/encryption-bucket
+root@ubuntu:/# mc encrypt info myminio/encryption-bucket
+Auto encrytion 'sse-kms' is enabled with KeyID: my-minio-key
+root@ubuntu:/# 
+root@ubuntu:/# 
+root@ubuntu:/# touch a.txt
+root@ubuntu:/# mc cp a.txt myminio/encryption-bucket
+ 0 B / ? ━┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉┉━━root@ubuntu:/# 
+root@ubuntu:/# 
+root@ubuntu:/# 
+root@ubuntu:/# mc stat myminio/encryption-bucket/a.txt
+Name      : a.txt
+Date      : 2023-02-04 16:17:32 UTC 
+Size      : 0 B    
+ETag      : aa455b31ab0ca823539c1d6e6cacdf20 
+Type      : file 
+Metadata  :
+  Content-Type: text/plain 
+Encrypted :
+  X-Amz-Server-Side-Encryption-Aws-Kms-Key-Id: arn:aws:kms:my-minio-key 
+  X-Amz-Server-Side-Encryption               : aws:kms 
+
+root@ubuntu:/# 
+```
+
+<img width="1840" alt="Screenshot 2023-02-04 at 11 25 36 AM" src="https://user-images.githubusercontent.com/6667358/216778391-81ec9042-5add-43c1-b210-04821720efee.png">
