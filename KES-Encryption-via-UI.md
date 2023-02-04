@@ -413,3 +413,24 @@ root@ubuntu:/#
 ```
 
 <img width="1840" alt="Screenshot 2023-02-04 at 11 25 36 AM" src="https://user-images.githubusercontent.com/6667358/216778391-81ec9042-5add-43c1-b210-04821720efee.png">
+
+
+### To configure `SSE-KMS` in `k8s`:
+
+* Add `kmskey` as shown below in Encryption Raw Edition at our UI, this will simply update the secret of the configuration, remember if secret is already created delete the secret to be recreated by us from the UI:
+
+<img width="1840" alt="image" src="https://user-images.githubusercontent.com/6667358/216778598-4302721a-267f-48fa-b03b-450fc8d94b77.png">
+
+* Secret looks like this:
+
+<img width="1840" alt="Screenshot 2023-02-04 at 11 31 50 AM" src="https://user-images.githubusercontent.com/6667358/216778685-81d63bd4-1242-4405-8d90-854b2926a301.png">
+
+* Then, also provided the variable to MinIO in the Tenant Spec:
+
+<img width="1840" alt="Screenshot 2023-02-04 at 11 32 55 AM" src="https://user-images.githubusercontent.com/6667358/216778719-62a6dc20-04fe-4ada-9da9-ca8f478c45cd.png">
+
+* MinIO Pods get restarted and env var added, when all these is done, then `SSE-KMS` can be configured from `mc`:
+
+<img width="1840" alt="Screenshot 2023-02-04 at 11 33 43 AM" src="https://user-images.githubusercontent.com/6667358/216778748-fedd29a6-35ab-45c5-b78d-c7e988eee8cd.png">
+
+
