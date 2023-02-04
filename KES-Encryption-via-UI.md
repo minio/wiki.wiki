@@ -1,3 +1,8 @@
+
+### Steps to configure `sse-s3`
+
+Note: For `sse-kms` further steps need to be added, those extra steps are at the end of this wiki!
+
 1. Delete cluster
 
 ```sh
