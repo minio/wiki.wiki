@@ -343,3 +343,22 @@ CLI:      export KES_SERVER=https://127.0.0.1:7373
           export KES_CLIENT_CERT=<client-certificate>  // e.g. $HOME/root.cert
           kes --help
 ```
+
+4. Vault logs normally looks like and notice the warning from the example, so please read more from Vault and configure accordingly:
+
+```
+2023-02-04T15:27:25.778Z [INFO]  secrets.kv.kv_cee97efd: upgrading keys finished
+WARNING! dev mode is enabled! In this mode, Vault runs entirely in-memory
+and starts unsealed with a single unseal key. The root token is already
+authenticated to the CLI, so you can immediately begin using Vault.
+
+You may need to set the following environment variables:
+
+    $ export VAULT_ADDR='http://0.0.0.0:8200'
+
+The unseal key and root token are displayed below in case you want to
+seal/unseal the Vault or re-authenticate.
+
+Unseal Key: uK8cxoVNYYcPtJim5Et18O1gAiEWJbZbwaaSVyFG3nQ=
+
+```
