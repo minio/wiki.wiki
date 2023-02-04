@@ -276,3 +276,44 @@ status:
   writeQuorum: 3
 
 ```
+
+### Using UI rather than curl command:
+
+If you want to use the UI rather than curl command to create the tenant, then follow this screens:
+
+* When creating the tenant make sure to enable `Server-Side Encryption` also known as `SSE`:
+
+<img width="1840" alt="Screenshot 2023-02-04 at 10 30 54 AM" src="https://user-images.githubusercontent.com/6667358/216775808-bdedbb97-1575-417e-a52f-c7e350119921.png">
+
+* And put these values below:
+
+```
+KMS: Vault
+Endpoint: http://vault.default.svc.cluster.local:8200
+Prefix: my-minio
+
+AppRole ID: It comes from vault configuration, look at lines below: 
+
+====================================
+$ echo $ROLE_ID
+e6023d6f-f719-8b0a-9b16-291ec872dd95
+====================================
+
+AppRole Secret: Similar to above, it comes from vault configuration, look at lines below:
+
+====================================
+$ echo $SECRET_ID
+c5d9c96a-ed1f-a9c2-9605-ee5328df4449
+====================================
+
+Replicas: 1
+
+Run As User* 1000
+Run As Group* 1000
+FsGroup* 1000
+Do not run as root is true
+
+```
+
+<img width="1840" alt="Screenshot 2023-02-04 at 10 35 30 AM" src="https://user-images.githubusercontent.com/6667358/216776045-c491ce67-bbfb-46c8-8f3a-3f63706c848d.png">
+
