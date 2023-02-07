@@ -13,7 +13,7 @@
 	* Container: https://quay.io/repository/minio/console?tab=tags&tag=latest
 
 ### DirectPV: 
-        * Go for latest tag, example would be: `v3.2.2`
+	* Go for latest tag, example would be: `v3.2.2`
 	* Binary: https://github.com/minio/directpv/releases/tag/<latest-tag>
 	* Container: https://quay.io/repository/minio/directpv
 	* Container: https://quay.io/repository/minio/csi-provisioner
