@@ -3,15 +3,18 @@
 	* Container: https://quay.io/repository/minio/minio?tab=tags&tag=latest
 
 ### Operator:
-	* Binary: https://github.com/minio/operator/releases/tag/v4.5.8
+        * Go for latest tag, example would be: `v4.5.8`
+	* Binary: https://github.com/minio/operator/releases/tag/<latest-tag>
 	* Container: https://quay.io/repository/minio/operator?tab=tags&tag=latest
 
 ### Console: 
-	* Binary: https://github.com/minio/console/releases/tag/v0.23.0
+        * Go for latest tag, example would be: `v0.23.0`
+	* Binary: https://github.com/minio/console/releases/tag/<latest-tag>
 	* Container: https://quay.io/repository/minio/console?tab=tags&tag=latest
 
 ### DirectPV: 
-	* Binary: https://github.com/minio/directpv/releases/tag/v3.2.2
+        * Go for latest tag, example would be: `v3.2.2`
+	* Binary: https://github.com/minio/directpv/releases/tag/<latest-tag>
 	* Container: https://quay.io/repository/minio/directpv
 	* Container: https://quay.io/repository/minio/csi-provisioner
 	* Container: https://quay.io/repository/minio/csi-node-driver-registrar
