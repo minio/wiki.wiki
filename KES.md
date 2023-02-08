@@ -10,7 +10,8 @@ This certificate should be stored as K8S secret and mounted on the KES pods.
 
 In the KES config file you can specify where the KES pod will look for its certificate. Ref: https://github.com/minio/kes/blob/master/server-config.yaml#L19-L21
 
-<img width="1092" alt="Screenshot 2023-02-08 at 4 14 36 PM" src="https://user-images.githubusercontent.com/6667358/217652363-21db6f52-f938-4a16-9183-922036fc81e1.png">
+<img width="1201" alt="Screenshot 2023-02-08 at 4 41 12 PM" src="https://user-images.githubusercontent.com/6667358/217657403-5ee59129-3dc2-47af-b929-9590ae55627f.png">
+
 
 <img width="1840" alt="Screenshot 2023-02-08 at 4 16 07 PM" src="https://user-images.githubusercontent.com/6667358/217652626-05e736be-f291-4382-b5c4-a22bde0d4442.png">
 
