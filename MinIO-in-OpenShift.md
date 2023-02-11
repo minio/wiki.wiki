@@ -1,5 +1,7 @@
 # **I am totally grateful with Daniel Valdivia for finding this solution!**
 
+Simple ideas for complex problems 👍 
+
 ### Objective:
 
 To show how MinIO is installed in OpenShift
