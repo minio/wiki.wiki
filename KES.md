@@ -57,4 +57,5 @@ So, they have to create all secrets KES pods needs: TLS server certificate/priva
 Then they have to create KES pod spec and mount all secrets on the pod in the correct place
 One part here is that they have to insert the MinIO identity into the KES config file.
 Since I doubt that they have KES CLI installed I crafted the openssl command for them.
+OMG, KES API keys will make that so much easier xD
 ```
