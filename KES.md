@@ -40,3 +40,9 @@ Usually, the CA certificate that issued the certificate for Hashicorp Vault.
            |               |___ Namespace
            |___ Service
 ```
+
+* The command they need to generate the KES identity using openssl:
+
+```ssh
+openssl x509 -pubkey -noout -in <certificate> | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | xxd -ps -c 32
+```
