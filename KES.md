@@ -41,8 +41,20 @@ Usually, the CA certificate that issued the certificate for Hashicorp Vault.
            |___ Service
 ```
 
+### Continue with the CA Certificate for KES:
+
 * The command they need to generate the KES identity using openssl:
 
 ```ssh
 openssl x509 -pubkey -noout -in <certificate> | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | xxd -ps -c 32
+```
+
+* Is this because they have to re-configure KES for the new certificate they want to use on KES, right?:
+
+```
+Yes, so they do basically everything what operator would do by hand.
+So, they have to create all secrets KES pods needs: TLS server certificate/private key, config file secret, vault ca certificate etc.
+Then they have to create KES pod spec and mount all secrets on the pod in the correct place
+One part here is that they have to insert the MinIO identity into the KES config file.
+Since I doubt that they have KES CLI installed I crafted the openssl command for them.
 ```
