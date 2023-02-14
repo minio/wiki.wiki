@@ -208,6 +208,66 @@ PxeWbL9vhXca2NB4AYaThrLspbpTp56cJGX7l6sLOzcEgtewYjo1Ca10qsJg
 
 14. In minio-operator namespace create a secret with above certificates:
 
+Take base64 dump of both the certificates above
+
+```sh
+$ cat <<EOF>> a.crt
+-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIIAVNdvJOhCrQwDQYJKoZIhvcNAQELBQAwUjFQME4GA1UE
+AwxHb3BlbnNoaWZ0LWt1YmUtY29udHJvbGxlci1tYW5hZ2VyLW9wZXJhdG9yX2Nz
+ci1zaWduZXItc2lnbmVyQDE2NzQwMjYyNzQwHhcNMjMwMjExMTIzODU0WhcNMjMw
+MzEzMTIzODU1WjAmMSQwIgYDVQQDDBtrdWJlLWNzci1zaWduZXJfQDE2NzYxMTkx
+MzUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDGXNzhqnClOHlE4tyH
+8q0RBs6cCwPfyYESqCJVYnwsPXVvljnPyi3Pnyq4ds7h6FJCxw90BKoUMWROzC1g
+dlIXYn4EnfedqudPNOrbgfE0+sUPx7z/TDEcP1meakDFSLC6jDFhHD9Zm5TwPVA2
+PZy8trPETLHvg7bIKm3MGmyaQEfqmJu63l/Z+4bviNd8UzICJ6tgoey/kMFjzb5p
+CeMxlVlJIehiVvCZza8nnyFwYGPqCxhdqGWnMsbFoRqSJMFTNTVMtD3Q1DFZABlN
+Bt8J5lnDbPA1HISH8/jadLm1Cbrsa3E4D8SmtZMSLviOQnPtpbaDcIUXjkEbSpRu
+H31BAgMBAAGjYzBhMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0G
+A1UdDgQWBBQmtOuf0AuGVipBtRvrmCxvB/j3IDAfBgNVHSMEGDAWgBTo3oG+q1dX
+vsKOwjUwkjc8MzBGGDANBgkqhkiG9w0BAQsFAAOCAQEAGVvDmmRMg06bXj7t9Awg
+ep+HF5uNiW1ICwtU9Co7Rj2BHzBJx4bkLrNck949SJctXfnVpoL9sb3/+uZ0Az3u
+SoQS8Ar+yOB8JZ8+c8serZnp9UAIOsdZT4XRhJnrjney+POhHZHz86qlwzn4VyCN
+xemMPErn07ivImD9+nrikW5t/YyBOXRw6q86KCKOd6346Fbp/uEqdwUm2cwSGl8p
+JpqbPZboX1JQ0rd97iK6nDdTMtw30d4q6ePz+8n+NEGMhgk4s8/tp1xcqQQiSR1J
+5BGDjinwn/TqPtkKe3Z8XF2K5/oNfsQ3cJ8KvhgSTNgXwJzGZEFDNIPBis4xjOUi
+XA==
+-----END CERTIFICATE-----
+EOF
+
+$ cat a.crt | base64
+```
+
+```sh
+$ cat <<EOF>> b.crt
+-----BEGIN CERTIFICATE-----
+MIIDiTCCAnGgAwIBAgIIX4DAQGPOuvswDQYJKoZIhvcNAQELBQAwUjFQME4GA1UE
+AwxHb3BlbnNoaWZ0LWt1YmUtY29udHJvbGxlci1tYW5hZ2VyLW9wZXJhdG9yX2Nz
+ci1zaWduZXItc2lnbmVyQDE2NzQwMjYyNzQwHhcNMjMwMTE4MDcxNzU0WhcNMjMw
+MzE5MDcxNzU1WjBSMVAwTgYDVQQDDEdvcGVuc2hpZnQta3ViZS1jb250cm9sbGVy
+LW1hbmFnZXItb3BlcmF0b3JfY3NyLXNpZ25lci1zaWduZXJAMTY3NDAyNjI3NDCC
+ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAK//l+dC9+TJXbsLwK3J7mmF
+msCIzSZ8iC4X5ONnJL55lI8B58NmrpfSde2ch8qsGq7YyzVHXwXyq33QGmb2lu7k
+DLjyAyRi3ynJ23ZXhodXgOjbm+PIzmmaVMagfFu2MH1z2Av3CMaps4vSn/XNmIdj
+Ch4XNcvslbDSmdo+j1spLwqoIBxq2EJdIzBu+v13elZzNJlDYAYOFW3P8qaegKtA
+Z9cDwZeUjLpf4h5yCUfuhY9AaizXLEbfHumK5Xy001y0dNtK7e+tE9mLXDzGhZKt
+Zpyb3D8DMcHjumLnwfcbs21WbUCgK3QRydsp3XUqNwsL+LFPyirZWyS23YoPuZ0C
+AwEAAaNjMGEwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O
+BBYEFOjegb6rV1e+wo7CNTCSNzwzMEYYMB8GA1UdIwQYMBaAFOjegb6rV1e+wo7C
+NTCSNzwzMEYYMA0GCSqGSIb3DQEBCwUAA4IBAQBgtbFJY6mBk1UnGyW9RGzPBjF6
++lLQtGbw8ddjq2/DPE1iMv1IVv7msb8D/8Bj1CwEP05sm3m/RHQ70hafNhuDhGu1
+Ck28ILlzz0tl4babySgvNvkC+KnqkINySac/2qYYH+0GEwOi+ytHb7ggCO8AaDbc
+uER6Z/5QeC/i5qtxM/8ltaH7G5sBDQZPIPUyv5ig1Y50/Sxr+tD4cJSdvSKk3l+F
++gzjoMlK03ZWnThEJR3+hmaBQZILfXXRy3qQ2dW76p5dno894AJLj1e5AITBIToG
+PxeWbL9vhXca2NB4AYaThrLspbpTp56cJGX7l6sLOzcEgtewYjo1Ca10qsJg
+-----END CERTIFICATE-----
+EOF
+
+$ cat b.crt | base64
+```
+
+Use above two base64 dumps and create a secret.yaml as below
+
 ```yaml
 apiVersion: v1
 data:
@@ -229,6 +289,7 @@ oc apply -f secret.yaml
 
 * Read: https://kubernetes.io/docs/concepts/configuration/secret/
 * `volumeMounts` is under the container, `volumes` is under the spec, the idea is that container should mount the volume that contains the secret and remember the secret is nothing but the certificates. So at the end, all we want is to have `/etc/ssl/certs` populated with the certificates we got from OpenShift to trust the signer.
+* Use `oc edit deployment//minio-operator -n minio-operator` to add/edit below details for the deployment
 
 ```yaml
           volumeMounts:
@@ -243,6 +304,12 @@ oc apply -f secret.yaml
             secretName: operator-openshift-tls
             defaultMode: 420
       dnsPolicy: ClusterFirst
+```
+
+You may need to restart the minio operator pod after these changes to make sure certificates are mounted in the pod. Delete the pod using below command and it would get re-created
+
+```sh
+oc delete pods/minio-operator-6c5675c87c-pl7sk -n minio-operator
 ```
 
 <img width="1840" alt="Screenshot 2023-02-11 at 8 22 31 AM" src="https://user-images.githubusercontent.com/6667358/218260255-a2f802a8-a420-4469-898e-c12211da167a.png">
