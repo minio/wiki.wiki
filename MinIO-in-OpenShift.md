@@ -321,3 +321,27 @@ oc delete pods/minio-operator-6c5675c87c-pl7sk -n minio-operator
 <img width="1840" alt="Screenshot 2023-02-11 at 8 27 14 AM" src="https://user-images.githubusercontent.com/6667358/218260471-9507aa9d-d151-4115-8f0c-2c6291e807f9.png">
 
 Thank you Daniel Valdivia for this finding!!!!
+
+### Additional information:
+
+* If you don't want to mount the volume there is an easier solution, just create `operator-ca-tls` secret under `minio-operator` namespace and Operator code will pick it up for you, when it is appended to the `rootCAs`, it will trust the signer:
+
+*FILE: `/Users/cniackz/operator/pkg/controller/cluster/operator.go`
+
+```go
+	// Custom ca certificate to be used by operator
+	operatorCATLSCert, err := c.kubeClientSet.CoreV1().Secrets(miniov2.GetNSFromFile()).Get(context.Background(), OperatorCATLSSecretName, metav1.GetOptions{})
+	if err == nil && operatorCATLSCert != nil {
+		if val, ok := operatorCATLSCert.Data["tls.crt"]; ok {
+			rootCAs.AppendCertsFromPEM(val)
+		}
+		if val, ok := operatorCATLSCert.Data["ca.crt"]; ok {
+			rootCAs.AppendCertsFromPEM(val)
+		}
+		if val, ok := operatorCATLSCert.Data["public.crt"]; ok {
+			rootCAs.AppendCertsFromPEM(val)
+		}
+	}
+```
+
+* Finally there is a solution in place: https://github.com/minio/operator/pull/1450 when this get merged, this issue will not longer require manual intervention.
