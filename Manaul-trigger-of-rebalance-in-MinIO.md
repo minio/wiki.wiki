@@ -77,3 +77,32 @@ $ lxc config device set vm-01 eth0 ipv4.address 10.115.111.111
 $ lxc start vm-01
 ```
 Similarly for other VMs the IPs could be set as 10.115.111.112, 10.115.111.113, ....
+
+### Create virtual disk images and mount
+Get inside the VMs now and create virtual disk images of 1GiB size and format it using `mkfs.ext4`. Also create a mount path for loopback device from the host
+```
+$ lxc exec vm-01 bash
+$ truncate -s 1GiB /media/disk.img
+$ mkfs.ext4 /media/disk.img
+$ mkdir /mnt/virtual-disk
+```
+Repeat this for all the VMs
+
+### Attach loop devices from the host to the VM
+Now we will attach available loopback devices from host to the VMs. These are just files listed as `/dev/loop*` and not necessarily all listed would be available to use. In case while mounting within VM, you face an issue `mount: /mnt/virtual-disk: failed to setup loop device for /media/disk.img.`, create a fresh loopback device on host and try with that new one.
+Use coammand `sudo losetup -f` for getting a new free loopback device to be used.
+Follow the below steps for attaching and mounting the loop device within VMs
+```
+$ lxc config device add vm-01 loop-control unix-char path=/dev/loop-control
+$ lxc config device add vm-01 loop4 unix-block path=/dev/loop4
+$ mount -t ext4 -o loop /media/disk.img /mnt/virtual-disk
+```
+Repeat this process for all the VMs.
+To verify if mount is successful, run the command as below within the VMs
+```
+$ mount | grep virtual-disk
+/media/disk.img on /mnt/virtual-disk type ext4 (rw,realtime)
+```
+
+Hurray!! our VMs are ready now and we can start MinIO deployment.
+
