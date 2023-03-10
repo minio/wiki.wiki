@@ -252,4 +252,5 @@ $ mc admin info ALIAS --json | jq -r '.info.pools'
   }
 }
 ```
-
+## Footnote
+Sorry for such a huge documentary. Happy hacking :sunglasses:
