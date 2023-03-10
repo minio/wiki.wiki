@@ -106,3 +106,73 @@ $ mount | grep virtual-disk
 
 Hurray!! our VMs are ready now and we can start MinIO deployment :heart_eyes:
 
+### Prepare objects to be loaded to the instance
+We need no of objects created which we would later push to MinIO buckets. Execute the below commands on host node for the same
+```
+$ mkdir -p $HOME/test-minio-rebal
+$ cd $HOME/test-minio-rebal
+$ for index in {1..4500}; do truncate -s 1M file$index; done
+```
+This would create 4500 random files with 1M size each.
+
+### Start MinIO instance and load objects
+Follow the below steps for the same.
+Step-1: First get list of all running `lxc` VMs and note their IPv4 IPs
+```
+$ lxc list
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| NAME  |  STATE  |        IPV4         |                     IPV6                     |   TYPE    | SNAPSHOTS |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-01 | RUNNING | 10.49.238.61 (eth0) | fd42:9cd0:6055:a53:216:3eff:fef3:f0f (eth0)  | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-02 | RUNNING | 10.49.238.62 (eth0) | fd42:9cd0:6055:a53:216:3eff:fe16:4d04 (eth0) | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-03 | RUNNING | 10.49.238.63 (eth0) | fd42:9cd0:6055:a53:216:3eff:fe34:44cd (eth0) | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-04 | RUNNING | 10.49.238.64 (eth0) | fd42:9cd0:6055:a53:216:3eff:fef9:4262 (eth0) | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-05 | RUNNING | 10.49.238.65 (eth0) | fd42:9cd0:6055:a53:216:3eff:fe16:2e02 (eth0) | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-06 | RUNNING | 10.49.238.66 (eth0) | fd42:9cd0:6055:a53:216:3eff:fe94:4610 (eth0) | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-07 | RUNNING | 10.49.238.67 (eth0) | fd42:9cd0:6055:a53:216:3eff:fef1:40f3 (eth0) | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+| vm-08 | RUNNING | 10.49.238.68 (eth0) | fd42:9cd0:6055:a53:216:3eff:fef5:d909 (eth0) | CONTAINER | 0         |
++-------+---------+---------------------+----------------------------------------------+-----------+-----------+
+```
+
+Now start a MinIO instance using the first four VMs as below. This command should be run from inside all 4 VMs.
+```
+$ minio server http://10.49.238.{61...64}/mnt/virtual-disk/disk{1...4}
+```
+Once instance is stabilised, create an `mc` alias for the cluster as below
+```
+mc alias set ALIAS http://10.49.238.61:9000 minioadmin minioadmin
+```
+
+We are ready to load object to the cluster now. Run the below command for the same
+```
+$ mc mb ALIAS/test-bucket
+$ mc cp $HOME/test-minio-rebal ALIAS/test-bucket
+```
+You may see errors towards end that not more space left on disk and that's fine as cluster is now loaded to the limit with objects.
+Wait for few secs and verify that objects are loaded to the pool.
+```
+$ mc admin info ALIAS --json | jq -r '.info.pools'
+{                                                                                                               
+  "0": {                                                                                                               
+    "0": {                                                                                                               
+      "id": 0,                                                                                                               
+      "rawUsage": 3785478144,                                                                                                               
+      "rawCapacity": 3800956928,                                                                                                               
+      "usage": 1155530752,                                                                                                               
+      "objectsCount": 1102,                                                                                                               
+      "versionsCount": 0,                                                                                                               
+      "healDisks": 0                                                                                                               
+    }                                                                                                               
+  }                                                                                                              
+}
+```
+Note: Nos are symbolic and cane be different in actual run.
+
+### Extend the cluster and trigger rebalance
