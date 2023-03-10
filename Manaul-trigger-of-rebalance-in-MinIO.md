@@ -104,5 +104,5 @@ $ mount | grep virtual-disk
 /media/disk.img on /mnt/virtual-disk type ext4 (rw,realtime)
 ```
 
-Hurray!! our VMs are ready now and we can start MinIO deployment.
+Hurray!! our VMs are ready now and we can start MinIO deployment :heart_eyes:
 
