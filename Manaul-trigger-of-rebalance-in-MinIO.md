@@ -176,3 +176,80 @@ $ mc admin info ALIAS --json | jq -r '.info.pools'
 Note: Nos are symbolic and cane be different in actual run.
 
 ### Extend the cluster and trigger rebalance
+We are good to extend the cluster now with new set of nodes. Stop MiniIO processes on first 4 VMs and now from all 8 run the following command
+```
+$ minio server http://10.49.238.{61...64}/mnt/virtual-disk/disk{1...4} http://10.49.238.{65...68}/mnt/virtual-disk/disk{1...4}
+```
+Let the cluster stabilize and check if new pools is added
+```
+$ mc admin info ALIAS --json | jq -r '.info.pools'
+{
+  "0":
+    "0": {                                                                                                                                                                   
+      "id": 0,                                                                                                                                                               
+      "rawUsage": 3785478144,                                                                                                                                                
+      "rawCapacity": 3800956928,                                                                                                                                             
+      "usage": 1155530752,                                                                                                                                                   
+      "objectsCount": 1102,                                                                                                                                                  
+      "versionsCount": 0,                                                                                                                                                    
+      "healDisks": 0                                                                                                                                                         
+    }                                                                                                                                                                        
+  },                                                                                                                                                                         
+  "1": {                                                                                                                                                                     
+    "0": {                                                                                                                                                                   
+      "id": 0,                                                                                                                                                               
+      "rawUsage": 376832,                                                                                                                                                    
+      "rawCapacity": 3800956928,                                                                                                                                             
+      "usage": 0,                                                                                                                                                            
+      "objectsCount": 0,                                                                                                                                                     
+      "versionsCount": 0,                                                                                                                                                    
+      "healDisks": 0                                                                                                                                                         
+    }                                                                                                                                                                        
+  }                                                                                                                                                                          
+}
+```
+Now safely you can rung the rebalance on the cluster
+```
+$ mc admin rebalance start ALIAS
+```
+You can track the status of running rebalance as below
+```
+$ mc admin rebalance status ALIAS
+Per-pool usage:
+┌─────────┬────────┐
+│ Pool-0  │ Pool-1 │
+│ 0.85% * │ 0.14%  │
+└─────────┴────────┘
+Summary:
+Data: 390 MiB (195 objects, 195 versions)
+Time: 11.40798155s (52.794879439s to completion)
+```
+Once rebalance is completed and no more objects to move, you should be able to verify the same as below
+```
+$ mc admin info ALIAS --json | jq -r '.info.pools'
+{
+  "0": {
+    "0": {
+      "id": 0,
+      "rawUsage": 2029391872,
+      "rawCapacity": 3800956928,
+      "usage": 1394606080,
+      "objectsCount": 1330,
+      "versionsCount": 0,
+      "healDisks": 0
+    }
+  },
+  "1": {
+    "0": {
+      "id": 0,
+      "rawUsage": 1756606464,
+      "rawCapacity": 3800956928,
+      "usage": 435159040,
+      "objectsCount": 415,
+      "versionsCount": 0,
+      "healDisks": 0
+    }
+  }
+}
+```
+
