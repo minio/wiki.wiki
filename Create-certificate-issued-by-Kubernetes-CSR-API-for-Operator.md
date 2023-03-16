@@ -21,7 +21,7 @@ openssl genrsa -out private.key 2048
 Then create a signing request
 ```sh
 openssl req -new -key private.key -out curve.csr \
--subj "O=system:nodes/CN=system:node:operator.minio-operator.svc" \
+-subj "/O=system:nodes/CN=system:node:operator.minio-operator.svc" \
 -addext "subjectAltName = DNS:operator,DNS:operator.minio-operator.svc,DNS:operator.minio-operator.svc.cluster.local"
 ```
 
