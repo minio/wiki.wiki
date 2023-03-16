@@ -1,6 +1,5 @@
-# Create certificate issued by Kubernetes Certificates API for Operator
 
-This guide will exemplify how to create a secret that stores a self signed private key and a Kubernetes issued public certificate.
+This doc will guide on how to create a secret that stores a self signed private key and a Kubernetes issued public certificate.
 
 We will save those private key and public certificate in a secret called `operator-tls` for Operator to use.
 
