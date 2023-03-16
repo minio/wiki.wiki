@@ -29,7 +29,7 @@ Then create a signing request
 # make sure to replace here <tenant name> and <tenant namespace>
 openssl req -new -key private.key -out curve.csr \
 -subj "/O=system:nodes/CN=system:node:*.<tenant name>-hl.<tenant namespace>.svc.cluster.local" \ 
--addext "subjectAltName=DNS:<tenant name>.<tenant namespace>.svc.cluser.local,DNS:minio.<tenant namespace>,DNS:minio.<tenant namespace>.svc,DNS:*.<tenant name>-hl.<tenant namespace>.svc.cluster.local,DNS:*.<tenant namespace>.svc.cluster.local"
+-addext "subjectAltName=DNS:minio.<tenant namespace>.svc.cluser.local,DNS:minio.<tenant namespace>,DNS:minio.<tenant namespace>.svc,DNS:*.<tenant name>-hl.<tenant namespace>.svc.cluster.local,DNS:*.<tenant namespace>.svc.cluster.local"
 ```
 
 ## Create CSR Request
