@@ -48,7 +48,7 @@ metadata:
   name: external-client-cert-csr
 spec:
   request: <copy base64 encoded curve.csr here> 
-  signerName: kubernetes.io/kubelet-serving
+  signerName: kubernetes.io/kube-apiserver-client
   expirationSeconds: 604800 #extend to 1 year or whatever cert duration makes sense
   groups:
   - system:authenticated
