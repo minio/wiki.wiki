@@ -55,7 +55,7 @@ spec:
   username: system:serviceaccount:minio-operator:minio-operator
 ```
 > Note Regarding EKS 1.21 and 1.22:
-> On EKS 1.22+ the signerName `kubernetes.io/legacy-unknown` is not allowed, you should set a signerName as in the example above.
+> On EKS 1.22+ the signerName `kubernetes.io/legacy-unknown` is not allowed, you should set a signerName as in the example above or `beta.eks.amazonaws.com/app-serving`, for more details on CSR signing on EKS see [Certificate signing](https://docs.aws.amazon.com/eks/latest/userguide/cert-signing.html) documentation.
 > On previos versions of EKS (1.21 and below) you could use the certificate CSR API `v1beta1` and send the signerName `kubernetes.io/legacy-unknown`.
 
 > Note on Kubernetes 1.21 and below:
