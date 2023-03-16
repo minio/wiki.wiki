@@ -6,13 +6,13 @@ We will save those private key and public certificate in a secret called `operat
 
 ## Private key
 
-We begging by creating a self signed private key, using Eliptic curve P256
+We begin by creating a self signed private key, using Elliptic curve P256
 
 ```sh
 openssl ecparam -name prime256v1 -genkey -noout -out private.key
 ```
 
-Optinally you could use a different algorith, ie: using RSA
+Optinally you could use a different algorithm, ie: using RSA
 ```sh
 openssl genrsa -out private.key 2048
 ```
@@ -26,7 +26,7 @@ openssl req -new -key private.key -out curve.csr \
 -addext "subjectAltName = DNS:operator,DNS:operator.minio-operator.svc,DNS:operator.minio-operator.svc.cluster.local"
 ```
 
-## Create k8s CSR Request
+## Create CSR Request
 
 Get the csr in base64
 ```sh
@@ -62,7 +62,7 @@ spec:
 > Note on Kubernetes 1.21 and below:
 > The field `expirationSeconds` was introduced in Kubernetes 1.22, prior to that the field is silently droped and not honored.
 
-Create csr resource
+Create CSR resource
 
 ```sh
 kubectl apply -f csr-manual.yaml
@@ -70,12 +70,12 @@ kubectl apply -f csr-manual.yaml
 
 ## Approve CSR, get the public certificate issued by k8s
 
-approve csr
+Approve CSR
 ```sh
 kubectl certificate approve operator-minio-operator-csr
 ```
 
-get the public crt to local filesystem
+Get the public crt to local filesystem
 ```sh
 kubectl get csr operator-minio-operator-csr -o jsonpath="{.status.certificate}" | base64 --decode > public.crt
 ```
@@ -135,4 +135,4 @@ Finally, we create a secret for Operator to use
 kubectl create secret generic --from-file=./private.key --from-file=./public.crt operator-tls -n minio-operator
 ```
 
-Next time operator starts it will not attempt to create the secret, will be using the one we stored in the secret `minio-operator`
+Next operato start will not attempt to create the certificate & secret, will be using the one we stored in the secret `minio-operator`
