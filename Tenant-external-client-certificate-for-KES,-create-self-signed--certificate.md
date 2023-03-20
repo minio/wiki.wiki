@@ -56,8 +56,8 @@ metadata:
 spec:
 ...
   externalClientCertSecret: 
-    - name: external-client-cert
-      type: Opaque
+    name: external-client-cert
+    type: Opaque
 ```
 
 
