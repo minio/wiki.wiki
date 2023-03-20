@@ -5,7 +5,7 @@ We will save those private key and public certificate in a secret called `extern
 
 # What is this certificate for?
 
-For the MinIO server to talk to KES service, MinIO on this scenario is a client, and in order for MinIO to authenticate himself with KES, needs an authentication method, instead of user/password (BasicAuth), JWT or other methods, here we use a certificate for mutual TLS (mTLS)
+For the MinIO server to talk to KES service, MinIO on this scenario is a client, and in order for MinIO to authenticate itself with KES, needs an authentication method, instead of user/password (BasicAuth), JWT or other methods, here we use a certificate for mutual TLS (mTLS)
 
 # Create the certificate
 
