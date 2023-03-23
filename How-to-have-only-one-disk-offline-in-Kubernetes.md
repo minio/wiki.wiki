@@ -2,6 +2,10 @@
 
 To find bugs in React UI when one disk is offline in a real cluster.
 
+### Links:
+
+* https://github.com/minio/console/pull/2732
+
 ### Steps:
 
 1. Get the name of the Pod: `main-storage-pool-0-3`
