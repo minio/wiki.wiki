@@ -49,7 +49,7 @@ metadata:
 spec:
   request: <copy base64 encoded curve.csr here> 
   signerName: kubernetes.io/kube-apiserver-client
-  expirationSeconds: 604800 #extend to 1 year or whatever cert duration makes sense
+  expirationSeconds: 31536000 #extend to 1 year or whatever cert duration makes sense
   groups:
   - system:authenticated
   - system:nodes
