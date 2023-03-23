@@ -33,7 +33,8 @@ openssl req -new -key private.key -out curve.csr \
 -subj "/O=system:nodes/CN=system:node:*.<tenant name>-hl.<tenant namespace>.svc.cluster.local" \ 
 -addext "subjectAltName=DNS:minio.<tenant namespace>.svc.cluster.local,DNS:minio.<tenant namespace>,DNS:minio.<tenant namespace>.svc,DNS:*.<tenant name>-hl.<tenant namespace>.svc.cluster.local,DNS:*.<tenant namespace>.svc.cluster.local" \
 -addext "keyUsage=digitalSignature,keyEncipherment" \
--addext "extendedKeyUsage=clientAuth"
+-addext "extendedKeyUsage=clientAuth" \
+-addext "basicConstraints = CA:FALSE"
 ```
 
 ## Create the `external-client-cert` secret
