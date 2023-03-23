@@ -1,3 +1,7 @@
+### Objective:
+
+To test React UI when one disk is offline in a real cluster.
+
 ### Steps:
 
 1. Get the name of the Pod: `main-storage-pool-0-3`
