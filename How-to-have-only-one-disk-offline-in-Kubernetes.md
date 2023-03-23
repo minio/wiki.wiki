@@ -1,6 +1,6 @@
 ### Objective:
 
-To test React UI when one disk is offline in a real cluster.
+To find bugs in React UI when one disk is offline in a real cluster.
 
 ### Steps:
 
