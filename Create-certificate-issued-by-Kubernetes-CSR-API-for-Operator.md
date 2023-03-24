@@ -42,7 +42,7 @@ metadata:
 spec:
   request: <copy base64 encoded curve.csr here> 
   signerName: kubernetes.io/kubelet-serving
-  expirationSeconds: 604800
+  expirationSeconds: 604800 #extend here for 1 year long
   groups:
   - system:serviceaccounts
   - system:serviceaccounts:minio-operator
