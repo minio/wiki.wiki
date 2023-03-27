@@ -27,7 +27,7 @@ openssl req -new -key private.key -out curve.csr -subj "/O=system:nodes/CN=syste
 
 ### Additional DNS Names:
 
-You would normally set additional domains in the `Spec.CertConfig.DNSNames` tenant field, if the Tenant S3 API will serve content from custom domains, lets say `minio.example.net.local`, also add those in the `subjectAltName`,  ie:
+You would normally set additional domains in the `Spec.CertConfig.DNSNames` tenant field if the Tenant S3 API will serve content from custom domains, lets say `minio.example.net.local`, please also add those in the `subjectAltName` extension like so:
 
 ```
 -addext "subjectAltName=DNS:minio.example.net.local,DNS:minio.<tenant namespace>.svc.cluster.local,DNS:minio.<tenant namespace>,DNS:minio.<tenant namespace>.svc,DNS:*.<tenant name>-hl.<tenant namespace>.svc.cluster.local,DNS:*.<tenant namespace>.svc.cluster.local"
