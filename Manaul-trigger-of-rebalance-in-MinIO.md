@@ -95,6 +95,10 @@ Follow the below steps for attaching and mounting the loop device within VMs
 ```
 $ lxc config device add vm-01 loop-control unix-char path=/dev/loop-control
 $ lxc config device add vm-01 loop4 unix-block path=/dev/loop4
+```
+From inside VM mount it now
+```
+$ lxc exec vm-01 bash
 $ mount -t ext4 -o loop /media/disk.img /mnt/virtual-disk
 ```
 Repeat this process for all the VMs.
@@ -117,7 +121,8 @@ This would create 4500 random files with 1M size each.
 
 ### Start MinIO instance and load objects
 Follow the below steps for the same.
-Step-1: First get list of all running `lxc` VMs and note their IPv4 IPs
+
+First get list of all running `lxc` VMs and note their IPv4 IPs
 ```
 $ lxc list
 +-------+---------+---------------------+----------------------------------------------+-----------+-----------+
