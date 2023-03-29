@@ -2,6 +2,11 @@
 
 To add a pool on different nodes.
 
+### Links:
+
+* https://github.com/cniackz/public/wiki/How-to-add-a-pool-on-different-nodes
+* https://github.com/minio/wiki/wiki/How-to-add-a-pool-on-different-nodes
+
 ### Key:
 
 * The key is to use `nodeSelector`
