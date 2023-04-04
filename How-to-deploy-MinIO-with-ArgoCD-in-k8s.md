@@ -6,6 +6,7 @@ To deploy `MinIO` with `ArgoCD` in `k8s` cluster.
 
 * ArgoCD: https://argo-cd.readthedocs.io/en/stable/getting_started/
 * Helm Chart: https://github.com/minio/operator/tree/master/helm-releases
+* https://github.com/cniackz/public/wiki/How-to-deploy-MinIO-with-ArgoCD-in-k8s
 
 ### Steps:
 
