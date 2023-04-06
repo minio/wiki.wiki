@@ -5,7 +5,7 @@ To document how `Prometheus` is configured with `MinIO` in BareMetal
 ### Links:
 
 * https://min.io/docs/minio/linux/operations/monitoring/collect-minio-metrics-using-prometheus.html
-* TBD
+* https://github.com/cniackz/public/wiki/How-to-configure-Prometheus-with-MinIO-in-BareMetal
 
 ### Steps:
 
