@@ -4,6 +4,8 @@ Provide a practical example on how to configure Prometheus and MinIO in k8s
 
 ### Links:
 
+* https://github.com/cniackz/public/wiki/How-to-configure-Prometheus-and-MinIO-in-k8s
+
 * https://min.io/docs/minio/linux/operations/monitoring/collect-minio-metrics-using-prometheus.html
 
 * https://community.atlassian.com/t5/Marketplace-Apps-Integrations/How-to-handle-insecure-SSL-certificate-sites-with-Prometheus-for/ba-p/1477574
