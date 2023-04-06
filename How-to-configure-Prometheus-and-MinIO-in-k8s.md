@@ -2,6 +2,10 @@
 
 Provide a practical example on how to configure Prometheus and MinIO in k8s
 
+### Diagram:
+
+![telegram-cloud-photo-size-1-5005804664779812178-y](https://user-images.githubusercontent.com/6667358/230506866-04fd1cb8-3a16-4fa3-9de5-0ec1062aa9cd.jpg)
+
 ### Links:
 
 * https://github.com/cniackz/public/wiki/How-to-configure-Prometheus-and-MinIO-in-k8s
