@@ -31,7 +31,7 @@ Step-5: Start the MinIO instance using the server certificates
 ```sh
 cp public.crt ~/.minio/certs
 cp private.key ~/.minio/certs
-minio start ./data
+MINIO_IDENTITY_TLS_ENABLE=on minio start ./data
 ```
 
 ### Create a policy for the bucket to be accessed from outside
