@@ -1,5 +1,8 @@
 This document aims at listing steps for easy deployment of MinIO using self signed certificates and accessing the buckets and objects from Windows boxes using DotNetSDK.
 
+## Credits
+A big thanks to **Ersan Bozduman** for DotNet SDK client and guidance through figuring out ways to solve it! :clap: 
+
 ### Deploy MinIO instance using self signed certificates
 Follow the below steps to start a HTTPS enabled instance of MinIO
 Step-1: Generate server certificates using `certgen` tool
