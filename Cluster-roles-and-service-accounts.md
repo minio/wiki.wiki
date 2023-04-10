@@ -2,6 +2,10 @@
 
 To show why to use `console-sa` service account for getting Operator Token.
 
+### Links:
+
+* https://github.com/cniackz/public/wiki/Cluster-roles-and-service-accounts
+
 ### Diagram:
 
 ![telegram-cloud-photo-size-1-5019534056022453156-y](https://user-images.githubusercontent.com/6667358/230948369-78ce2010-f005-402e-a5ee-47e6e985f4a0.jpg)
