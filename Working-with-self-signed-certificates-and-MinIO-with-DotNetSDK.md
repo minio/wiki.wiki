@@ -128,7 +128,7 @@ namespace myProject
         {
             var endPoint = "https://YOUR-PUBLIC-IP:9000/";
             var objectName = "obj";
-            var bucketName = "buck";
+            var bucketName = "test1";
             var uploadFile = "file1.txt";
             var downloadFile = "Copy-file1.txt";
             var remoteAddress = "YOUR-PUBLIC-IP";
@@ -221,7 +221,7 @@ namespace myProject
     }
 }
 ```
-Thanks **Ersan Bozduman** for contributing this sample code.
+Thanks **Ersan Bozduman** for contributing this sample code. Make sure you have a file `file1.txt` with some sample data.
 
 Step-2: Use below command to execute the client
 ```sh
