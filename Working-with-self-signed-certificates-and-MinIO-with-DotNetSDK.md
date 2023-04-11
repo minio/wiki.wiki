@@ -106,7 +106,7 @@ Step-2: Create `client.pfx` on your server and move to Windows machine. In case 
 ```sh
 openssl pkcs12 -export -out client.pfx -inkey client.key -in client.crt
 ```
-Use export password `manage` on prompt as its hardcoded in below sample code.
+Use export password `manage` on prompt as its hard-coded in below sample code.
 Step-3: Clean and trust dev-certs (optional)
 ```sh
 dotnet dev-certs https --clean
@@ -237,3 +237,16 @@ Step-2: Use below command to execute the client
 dotnet run --framework net7.0
 ```
 You need to have a proper DotNet framework deployed and `dotnet` commands available.
+
+Note: You would need MinIO SDK package to be downloaded and available. Follow the below steps to assure the same.
+Step-1: Update your `.csproj` as below
+```xml
+<PropertyGroup>
+  <RestoreSources>$(RestoreSources);PATH/TO/DOWNLOADED/MINIO/NUPKG/FILE;https://api.nuget.org/v3/index.json</RestoreSources>
+</PropertyGroup>
+```
+The `minio.nupkg` can be downloaded from https://www.nuget.org/packages/Minio
+Step-2: Execute below command to add package `Minio`
+```sh
+dotnet add package Minio
+```
