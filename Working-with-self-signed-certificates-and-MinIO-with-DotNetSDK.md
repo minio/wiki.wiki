@@ -5,20 +5,24 @@ A big thanks to **Ersan Bozduman** for DotNet SDK client and guidance through fi
 
 ### Deploy MinIO instance using self signed certificates
 Follow the below steps to start a HTTPS enabled instance of MinIO
+
 Step-1: Generate server certificates using `certgen` tool
 ```sh
 certgen --host "127.0.0.1,localhost,YOU-PUBLIC-IP"
 ```
+
 Step-2: Generate client certificates using the `certgen` tool
 ```sh
 certgen --client --host "127.0.0.1,localhost,YOUR-PUBLIC-IP" --common-name "minio.local"
 ```
 Make sure to use `CN` using the option `-common-name` for the client certificates
+
 Step-3: Copy the server (`public.crt`) and client (`client.crt`) to  `/usr/share/ca-certificates`. This is required to trust the self signed certificates
 ```sh
 sudo cp public.crt  /usr/share/ca-certificates
 sudo cp client.crt  /usr/share/ca-certificates
 ```
+
 Step-4: Use below command to include both server's public and client certificates as trusted
 ```sh
 sudo dpkg-reconfigure ca-certificates
@@ -27,6 +31,7 @@ You may need to install `ca-certificates` on your server if not available alread
 ```sh
 sudo apt-get install ca-certificates
 ```
+
 Step-5: Start the MinIO instance using the server certificates
 ```sh
 cp public.crt ~/.minio/certs
@@ -35,6 +40,7 @@ MINIO_IDENTITY_TLS_ENABLE=on minio start ./data
 ```
 
 ### Create a policy for the bucket to be accessed from outside
+
 Step-1: Create a JSON with name CN.json where CN is common name used above
 ```sh
 cat minio.local.json 
@@ -97,16 +103,19 @@ You should be able to get temporary STS credentials details as below
 ```
 
 ### Trust the certificates on Windows box now. Use `certutil` tool available with DotNet framework
+
 Step-1: Execute below command to add client and server certificates to trusted list
 ```sh
 certutil -addstore root c:\PATH\TO\client.crt
 certutil -addstore root c:\PATH\TO\public.crt
 ```
+
 Step-2: Create `client.pfx` on your server and move to Windows machine. In case of older versions of Windows (e.g. Windows 2016) you may need  to create `.pfx` file using older versions of `openssl`. For example for Windows 2016, we need to use `openssl 1.1.1`
 ```sh
 openssl pkcs12 -export -out client.pfx -inkey client.key -in client.crt
 ```
 Use export password `manage` on prompt as its hard-coded in below sample code.
+
 Step-3: Clean and trust dev-certs (optional)
 ```sh
 dotnet dev-certs https --clean
@@ -114,6 +123,7 @@ dotnet dev-certs https --trust
 ```
 
 ### Execute MinIO DotNet SDK based client to load and download an object to the above mentioned instance and bucket
+
 Step-1: Sample client
 ```sh
 using System.Security.Cryptography.X509Certificates;
@@ -239,6 +249,7 @@ dotnet run --framework net7.0
 You need to have a proper DotNet framework deployed and `dotnet` commands available.
 
 Note: You would need MinIO SDK package to be downloaded and available. Follow the below steps to assure the same.
+
 Step-1: Update your `.csproj` as below
 ```xml
 <PropertyGroup>
@@ -246,6 +257,7 @@ Step-1: Update your `.csproj` as below
 </PropertyGroup>
 ```
 The `minio.nupkg` can be downloaded from https://www.nuget.org/packages/Minio
+
 Step-2: Execute below command to add package `Minio`
 ```sh
 dotnet add package Minio
