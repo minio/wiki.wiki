@@ -102,9 +102,15 @@ Step-1: Execute below command to add client and server certificates to trusted l
 certutil -addstore root c:\PATH\TO\client.crt
 certutil -addstore root c:\PATH\TO\public.crt
 ```
-Step-2: Create `client.pfx` on your server and move to Windows mchine
+Step-2: Create `client.pfx` on your server and move to Windows machine. In case of older versions of Windows (e.g. Windows 2016) you may need  to create `.pfx` file using older versions of `openssl`. For example for Windows 2016, we need to use `openssl 1.1.1`
 ```sh
 openssl pkcs12 -export -out client.pfx -inkey client.key -in client.crt
+```
+Use export password `manage` on prompt as its hardcoded in below sample code.
+Step-3: Clean and trust dev-certs (optional)
+```sh
+dotnet dev-certs https --clean
+dotnet dev-certs https --trust
 ```
 
 ### Execute MinIO DotNet SDK based client to load and download an object to the above mentioned instance and bucket
