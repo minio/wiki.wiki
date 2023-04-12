@@ -92,24 +92,13 @@ kubectl label nodes kind-worker8 pool=one
 k apply -k github.com/minio/operator/resources/\?ref\=v5.0.3
 ```
 
-3. To run one MinIO Pod per Node:
-
-```
-installtenant
-```
-
-* assign `pool-0` to `pool: zero` nodes
+3. Install a Tenant with one Pool and assign its `pool-0` to `pool: zero` nodes:
 
 ```yaml
   pools:
   - name: pool-0
     nodeSelector:
       pool: zero
-```
-
-```yaml
-kustomize build github.com/minio/operator/examples/kustomization/tenant-lite > tenant.yaml
-k apply -f tenant.yaml
 ```
 
 4. Expand tenant by adding a new pool:
