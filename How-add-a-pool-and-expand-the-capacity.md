@@ -8,11 +8,7 @@ To add a pool and expand capacity
 
 ### Steps:
 
-1. Create a cluster with 8 nodes:
-
-```
-createcluster 8
-```
+1. Create a cluster with 8 nodes, in the example using `kind` config file:
 
 ```yaml
 kind: Cluster
