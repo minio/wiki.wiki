@@ -88,10 +88,6 @@ kubectl label nodes kind-worker8 pool=one
 
 2. Install Operator:
 
-```
-installoperator
-```
-
 ```sh
 k apply -k github.com/minio/operator/resources/\?ref\=v5.0.3
 ```
