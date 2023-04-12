@@ -1,15 +1,6 @@
 ### Objective:
 
-To add a pool on different nodes.
-
-### Links:
-
-* https://github.com/cniackz/public/wiki/How-to-add-a-pool-on-different-nodes
-* https://github.com/minio/wiki/wiki/How-to-add-a-pool-on-different-nodes
-
-### Key:
-
-* The key is to use `nodeSelector`
+To add a pool and expand capacity
 
 ### Diagram:
 
@@ -18,6 +9,10 @@ To add a pool on different nodes.
 ### Steps:
 
 1. Create a cluster with 8 nodes:
+
+```
+createcluster 8
+```
 
 ```yaml
 kind: Cluster
@@ -82,51 +77,92 @@ nodes:
       protocol: TCP
 ```
 
-2. Set Labels on Each Node, for example:
-
-* `pool=zero` label for nodes `kind-worker`, `kind-worker2`, `kind-worker3` and `kind-worker4`
-* `pool=one` label for nodes `kind-worker5`, `kind-worker6`, `kind-worker7` and `kind-worker8`
-
-3. Install Operator:
+* Put Labels in Nodes `pool: zero` for first 4 nodes & `pool: one` for new added nodes.
 
 ```sh
-k apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
+kubectl label nodes kind-worker  pool=zero
+kubectl label nodes kind-worker2 pool=zero
+kubectl label nodes kind-worker3 pool=zero
+kubectl label nodes kind-worker4 pool=zero
+kubectl label nodes kind-worker5 pool=one
+kubectl label nodes kind-worker6 pool=one
+kubectl label nodes kind-worker7 pool=one
+kubectl label nodes kind-worker8 pool=one
 ```
 
-4. Install Tenant with One Pool over nodes with label `pool=zero` by setting `nodeSelector`:
+2. Install Operator:
+
+```
+installoperator
+```
+
+```sh
+k apply -k github.com/minio/operator/resources/\?ref\=v5.0.3
+```
+
+3. To run one MinIO Pod per Node:
+
+```
+installtenant
+```
+
+* assign `pool-0` to `pool: zero` nodes
 
 ```yaml
-spec:
-  certConfig: {}
-  configuration:
-    name: storage-configuration
-  features:
-    domains: {}
-  image: quay.io/minio/minio:RELEASE.2023-01-12T02-06-16Z
-  imagePullSecret: {}
-  mountPath: /export
-  podManagementPolicy: Parallel
   pools:
   - name: pool-0
     nodeSelector:
       pool: zero
 ```
 
-* You can edit the Tenant Spec to add `nodeSelector`, command would be: `k edit tenant -n <tenant-namespace>`
-
-> `pool-0` will be installed in nodes `kind-worker`, `kind-worker2`, `kind-worker3` and `kind-worker4`
-
-5. Expand tenant by clicking in Expand button on Operator UI and select the desired expansion or just add another pool in the tenant spec, but again, `nodeSelector` field should point to `pool=one` label so that new pool added runs over `kind-worker5`, `kind-worker6`, `kind-worker7` and `kind-worker8` nodes:
-
-<img width="1840" alt="Screenshot 2023-03-29 at 8 06 23 AM" src="https://user-images.githubusercontent.com/6667358/228530237-056f7b01-df71-4839-852e-e64da3ff9179.png">
-
 ```yaml
-  - name: pool-1
-    nodeSelector:
-      pool: one
+kustomize build github.com/minio/operator/examples/kustomization/tenant-lite > tenant.yaml
+k apply -f tenant.yaml
 ```
 
-6. Then just verify the desired installation took place:
+4. Expand tenant by adding a new pool:
+
+```
+k edit tenant -n tenant-lite
+```
+
+```yaml
+  - affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+            - key: v1.min.io/tenant
+              operator: In
+              values:
+              - myminio
+            - key: v1.min.io/pool
+              operator: In
+              values:
+              - pool-1
+          topologyKey: kubernetes.io/hostname
+    name: pool-1
+    nodeSelector:
+      pool: one
+    resources: {}
+    runtimeClassName: ""
+    servers: 4
+    volumeClaimTemplate:
+      metadata:
+        creationTimestamp: null
+        name: data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: "2147483648"
+        storageClassName: standard
+      status: {}
+    volumesPerServer: 2
+```
+
+5. Then just verify the desired installation took place:
 
 ```sh
 $ k get pods -n tenant-lite -o wide
