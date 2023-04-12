@@ -73,7 +73,7 @@ nodes:
       protocol: TCP
 ```
 
-* Put Labels in Nodes `pool: zero` for first 4 nodes & `pool: one` for new added nodes.
+* Put Labels in Nodes `pool: zero` for first 4 nodes & `pool: one` for the rest of the nodes.
 
 ```sh
 kubectl label nodes kind-worker  pool=zero
