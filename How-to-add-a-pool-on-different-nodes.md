@@ -112,6 +112,8 @@ spec:
       pool: zero
 ```
 
+* You can edit the Tenant Spec to add `nodeSelector`, command would be: `k edit tenant -n <tenant-namespace>`
+
 > `pool-0` will be installed in nodes `kind-worker`, `kind-worker2`, `kind-worker3` and `kind-worker4`
 
 5. Expand tenant by clicking in Expand button on Operator UI and select the desired expansion or just add another pool in the tenant spec, but again, `nodeSelector` field should point to `pool=one` label so that new pool added runs over `kind-worker5`, `kind-worker6`, `kind-worker7` and `kind-worker8` nodes:
