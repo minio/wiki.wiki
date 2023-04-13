@@ -231,5 +231,5 @@ kubectl apply -f claim.yaml
 $ k get pv pvc-49ad809a-9521-41a1-a9f4-20fb0b007194
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                         STORAGECLASS      REASON   AGE
 pvc-49ad809a-9521-41a1-a9f4-20fb0b007194   5Gi        RWO            Delete           Bound    ns-3/please-remove-me-cesar   directpv-min-io            94s
-Cesars-MacBook-Pro:~ cniackz$ 
+
 ```
