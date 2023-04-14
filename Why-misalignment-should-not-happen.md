@@ -116,5 +116,12 @@ spec:
                 - kind-worker3
 ```
 
+### Possible Errors:
 
+* If something similar to below happens to you, please check on above points, and make sure your scheduler is assigning same PVC after each restart and help us root cause this issue as it is not common as far as we know:
+
+```sh
+Error: Following error has been printed 3 times.. Detected unexpected drive ordering refusing to use the drive: expecting http://omer-tenant-pool-0-2.omer-tenant-hl.omer-tenant.svc.cluster.local:9000/export1, found http://omer-tenant-pool-0-0.omer-tenant-hl.omer-tenant.svc.cluster.local:9000/export1, refusing to use the drive (*fmt.wrapError)
+4/13/2023 3:31:48 PM 
+```
 
