@@ -77,7 +77,7 @@ Error: lookup cesar-pool-0-3.cesar-hl.minio.svc.cluster.local on 10.96.0.10:53: 
 
 ### Root Cause:
 
-* This is hardcoded in our Operator v4.5.2 and it shouldn't be:
+* This is hardcoded in the StatefulSets when using Operator v4.5.2 and it shouldn't be:
 
 ```yaml
         startupProbe:
