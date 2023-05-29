@@ -174,7 +174,7 @@ mc alias set ALIAS http://10.49.238.61:9000 minioadmin minioadmin
 We are ready to load object to the cluster now. Run the below command for the same
 ```
 $ mc mb ALIAS/test-bucket
-$ mc cp $HOME/test-minio-rebal ALIAS/test-bucket
+$ mc cp $HOME/test-minio-rebal/* ALIAS/test-bucket
 ```
 You may see errors towards end that not more space left on disk and that's fine as cluster is now loaded to the limit with objects.
 Wait for few secs and verify that objects are loaded to the pool.
