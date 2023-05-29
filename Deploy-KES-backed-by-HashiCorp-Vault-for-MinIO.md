@@ -1,4 +1,4 @@
-This document tries listing all the steps involved for deploying an MinIO instance with KES (Keys Encryption System). This KES would be backed by HashiCorp Vault underneath.
+This document tries listing all the steps involved for deploying a MinIO instance with KES (Keys Encryption System). This KES would be backed by HashiCorp Vault underneath.
 
 Below stages are involved for setting and verifying the above. Follow these steps -
 
