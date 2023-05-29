@@ -119,6 +119,22 @@ $ for index in {1..4500}; do truncate -s 1M file$index; done
 ```
 This would create 4500 random files with 1M size each.
 
+### Install MinIO and MinIO Client
+On all VMs install MinIO binary
+
+```
+$ wget -O https://dl.min.io/server/minio/release/linux-amd64/minio
+$ chmod +x minio
+$ mv minio /usr/local/bin
+```
+
+The MinIO client can be installed on the host itself 
+```
+$ wget -O https://dl.min.io/client/mc/release/linux-amd64/mc
+$ chmod +x mc
+$ sudo mv mc /usr/local/bin
+```
+
 ### Start MinIO instance and load objects
 Follow the below steps for the same.
 
