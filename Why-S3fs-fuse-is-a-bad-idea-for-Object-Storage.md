@@ -33,6 +33,14 @@ This shouldn't take lot of time and the file should be copied to our bucket. Now
 ```bash
 time cp /home/user/taxi-data.csv /home/user/test-bucket/taxi-data.csv
 ```
+Time it took during the testing
+
+```bash
+real	1m36.056s
+user	0m14.507s
+sys	0m31.891s
+```
+
 
 In my case I was only able to copy the file partially to the bucket and the operation failed with the following error
 
@@ -76,15 +84,20 @@ def process_s3():
     for i in range(100):
         # Read the existing data
         print(i)
-        df = pd.read_csv('s3://openlake/data/test-data.csv')
+        df = pd.read_csv('s3://test-bucket/data/test-data.csv')
         # Append a new row
         new_df = pd.concat([df, pd.DataFrame([{"column1": f"value{i}", "column2": f"value{i}"}])], ignore_index=True)
         # Write the data back to the file
-        new_df.to_csv('s3://openlake/data/test-data.csv', index=False)
+        new_df.to_csv('s3://test-bucket/data/test-data.csv', index=False)
 
 
 execution_time = timeit.timeit(process_s3, number=1)
 print(f"Execution time: {execution_time:.2f} seconds")
+```
+Time taken during the testing
+
+```bash
+Execution time: 8.54 seconds
 ```
 
 Now let's try the same for the s3fs-fuse
