@@ -48,6 +48,13 @@ In my case I was only able to copy the file partially to the bucket and the oper
 cp: error writing '/home/user/test-bucket/taxi-data.csv': Input/output error
 cp: failed to close '/home/user/test-bucket/taxi-data.csv': Input/output error
 ```
+After multiple tries it succeeded
+
+```bash
+real	5m3.661s
+user	0m0.053s
+sys	2m35.234s
+```
 
 
 ### Pandas Example
