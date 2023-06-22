@@ -132,10 +132,11 @@ def process_s3fs():
 
 execution_time = timeit.timeit(process_s3fs, number=1)
 print(f"Execution time: {execution_time:.2f} seconds")
+```
 
 Time taken during the testing
 
-```
+```bash
 Execution time: 9.59 seconds
 ```
 
