@@ -135,7 +135,7 @@ print(f"Execution time: {execution_time:.2f} seconds")
 
 Time taken during the testing
 
-```bash
+```
 Execution time: 9.59 seconds
 ```
 
