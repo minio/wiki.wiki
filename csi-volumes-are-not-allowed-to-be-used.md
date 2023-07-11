@@ -22,6 +22,8 @@ oc adm policy add-scc-to-user privileged -n minio-tenant -z pipeline
 oc adm policy add-scc-to-user privileged -n minio-tenant -z tenant01-sa
 ```
 
+* `pipeline` is new and we are not sure how it got added.
+
 ### Additional Information:
 
 For some reason, in one OpenShift cluster we got un-expected service accounts that without proper permissions did not allowed the MinIO Pods to get scheduled. Normally, `builder`, `deployer` and `default` are all we need to give permission to but in this particular error, extra accounts were needed. It requires further investigation but for POC this will allow to proceed with MinIO Deployment.
