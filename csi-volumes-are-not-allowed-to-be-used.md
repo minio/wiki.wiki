@@ -15,11 +15,11 @@ Forbidden: not usable by user or serviceaccount, spec.volumes[13]: Invalid value
 2. Then give privileged mode to all of them for the POC, example:
 
 ```sh
-oc adm policy add-scc-to-user privileged -n tenant-lite -z builder
-oc adm policy add-scc-to-user privileged -n tenant-lite -z deployer
-oc adm policy add-scc-to-user privileged -n tenant-lite -z default
-oc adm policy add-scc-to-user privileged -n minio-tenant -z pipeline
-oc adm policy add-scc-to-user privileged -n minio-tenant -z tenant01-sa
+oc adm policy add-scc-to-user privileged -n <tenant-namespace> -z builder
+oc adm policy add-scc-to-user privileged -n <tenant-namespace> -z deployer
+oc adm policy add-scc-to-user privileged -n <tenant-namespace> -z default
+oc adm policy add-scc-to-user privileged -n <tenant-namespace> -z pipeline
+oc adm policy add-scc-to-user privileged -n <tenant-namespace> -z tenant01-sa
 ```
 
 * `pipeline` is new and we are not sure how it got added.
