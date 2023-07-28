@@ -35,8 +35,8 @@ kubectl minio tenant create tenant-1 --servers 4 --volumes 4 --capacity 4Gi --na
 Step-4: Get MinIO tenant credentials and take a note of these values
 
 ```sh
-kubectl get secrets/tenant-1-user-0 -n tenant-ns -oyaml | yq '.data."CONSOLE_ACCESS_KEY"' | base64 -d
-kubectl get secrets/tenant-1-user-0 -n tenant-ns -oyaml | yq '.data."CONSOLE_SECRET_KEY"' | base64 -d
+kubectl get secrets/tenant-1-user-1 -n tenant-ns -oyaml | yq '.data."CONSOLE_ACCESS_KEY"' | base64 -d
+kubectl get secrets/tenant-1-user-1 -n tenant-ns -oyaml | yq '.data."CONSOLE_SECRET_KEY"' | base64 -d
 ```
 
 Step-5: Port froward to the `minio` service of tenant
@@ -52,7 +52,7 @@ mc alias set myminio https://localhost:9443/ WZaBqLMGYViJ0Sba XMPAlfUUM4rnaAnGTx
 mc mb myminio/openlake --insecure
 ```
 
-Step-7: Clone `openlake` and `dremio` fithub repos
+Step-7: Clone `openlake` and `dremio` github repos
 
 ```sh
 git clone https://github.com/minio/openlake
