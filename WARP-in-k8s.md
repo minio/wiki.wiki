@@ -92,14 +92,25 @@ spec:
             value: "<MINIO-PASSWORD>"
         image: "minio/warp:latest"
         imagePullPolicy: Always
-        args: [ "get", "--tls", "--bucket", "benchmark-bucket", "--warp-client", "warp-{0...3}.warp.<namespace>.svc.cluster.local:7761", "--host", "minio.<namespace>.svc.cluster.local:443", "--concurrent", "64", "--obj.size", "32MiB" ]
+        args: [ "get", "--tls", "--bucket", "benchmark-bucket", "--warp-client", "warp-{0...3}.warp.<namespace>.svc.cluster.local:7761", "--host", "<look-at-example-below>", "--concurrent", "64", "--obj.size", "32MiB" ]
       restartPolicy: Never
   backoffLimit: 4
 
 ```
 
 * `--tls` is used because we are using TLS in this MinIO Example.
-* `--host` can be obtained from `MINIO_SERVER_URL` environment variable or from `S3-API` at MinIO's Log.
+* For the `--host` flag, use the headless service to talk to MinIO, for example:
+
+```
+mavenir-testing-february-pool-0-{0...3}.mavenir-testing-february-hl.mavenir-february.svc.cluster.local:9000
+--------------------------------------- --------------------------- ----------------                   ----
+                |                                    |                      |                            |
+                |                                    |                      |                            |____ Port of the headless Service.
+                |                                    |                      |
+                |                                    |                      |___ NameSpace
+                |____ Name of the Pods               |
+                                                     |______ Name of the Headless Service
+```
 
 4. Once Job is completed, get the log:
 
