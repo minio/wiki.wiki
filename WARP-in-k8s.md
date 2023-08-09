@@ -102,6 +102,9 @@ spec:
 * For the `--host` flag, use the headless service to talk to MinIO, for example:
 
 ```
+
+### --host flag should have 4 entries:
+
 mavenir-testing-february-pool-0-{0...3}.mavenir-testing-february-hl.mavenir-february.svc.cluster.local:9000
 --------------------------------------- --------------------------- ----------------                   ----
                 |                                    |                      |                            |
