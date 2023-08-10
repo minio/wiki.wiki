@@ -6,6 +6,52 @@ To show how to run WARP in k8s environment.
 
 * https://github.com/minio/warp/tree/master/k8s
 
+### Pre-Step:
+
+* Make sure to have an optimal configuration for MinIO
+
+* One of the things that is needed for this optimal configuration is to have unique set of disks per MinIO Server, for example:
+
+```sh
+$ k directpv list volumes --pod-namespaces mavenir-february
+┌──────────────────────────────────────────┬──────────┬─────────────┬──────────┬───────────────────────────────────┬──────────────────┬─────────┐
+│ VOLUME                                   │ CAPACITY │ NODE        │ DRIVE    │ PODNAME                           │ PODNAMESPACE     │ STATUS  │
+├──────────────────────────────────────────┼──────────┼─────────────┼──────────┼───────────────────────────────────┼──────────────────┼─────────┤
+│ pvc-91bbeb48-a68c-4b99-8977-6c3b7fc2d4fa │ 8.0 TiB  │ minio-k8s17 │ nvme4n1  │ mavenir-testing-february-pool-0-1 │ mavenir-february │ Bounded │
+│ pvc-3e255b0a-9593-405f-af0a-a9d610ac8fb8 │ 8.0 TiB  │ minio-k8s17 │ nvme5n1  │ mavenir-testing-february-pool-0-1 │ mavenir-february │ Bounded │
+│ pvc-fa371ef8-a792-459e-9154-899a3b782066 │ 8.0 TiB  │ minio-k8s17 │ nvme7n1  │ mavenir-testing-february-pool-0-1 │ mavenir-february │ Bounded │
+│ pvc-b24fc171-9eb8-44cc-bb38-6e8b580dbdf9 │ 8.0 TiB  │ minio-k8s17 │ nvme9n1  │ mavenir-testing-february-pool-0-1 │ mavenir-february │ Bounded │
+│ pvc-2032b979-42e3-41be-a69f-c1a2e76ad0eb │ 8.0 TiB  │ minio-k8s18 │ nvme10n1 │ mavenir-testing-february-pool-0-0 │ mavenir-february │ Bounded │
+│ pvc-bb494cad-684a-4a27-9ada-ba75aa0c3d06 │ 8.0 TiB  │ minio-k8s18 │ nvme1n1  │ mavenir-testing-february-pool-0-0 │ mavenir-february │ Bounded │
+│ pvc-863e00da-c22a-4b0b-86c3-91d17ed8c053 │ 8.0 TiB  │ minio-k8s18 │ nvme3n1  │ mavenir-testing-february-pool-0-0 │ mavenir-february │ Bounded │
+│ pvc-cdcedcec-decb-4019-9e9a-34b5c6c8ba7d │ 8.0 TiB  │ minio-k8s18 │ nvme4n1  │ mavenir-testing-february-pool-0-0 │ mavenir-february │ Bounded │
+│ pvc-6fefdfe2-599c-4c24-9f12-c71366688ec2 │ 8.0 TiB  │ minio-k8s19 │ nvme10n1 │ mavenir-testing-february-pool-0-2 │ mavenir-february │ Bounded │
+│ pvc-10c59f8d-6166-48fc-b288-b3566a89b162 │ 8.0 TiB  │ minio-k8s19 │ nvme1n1  │ mavenir-testing-february-pool-0-2 │ mavenir-february │ Bounded │
+│ pvc-1deebb51-c962-43b8-a318-69b0e8e20554 │ 8.0 TiB  │ minio-k8s19 │ nvme3n1  │ mavenir-testing-february-pool-0-2 │ mavenir-february │ Bounded │
+│ pvc-fdc4b9c0-95b6-4b93-94a1-415a6562cccf │ 8.0 TiB  │ minio-k8s19 │ nvme4n1  │ mavenir-testing-february-pool-0-2 │ mavenir-february │ Bounded │
+│ pvc-fe3f4b51-1ecb-40eb-b780-513a81b96029 │ 8.0 TiB  │ minio-k8s20 │ nvme12n1 │ mavenir-testing-february-pool-0-3 │ mavenir-february │ Bounded │
+│ pvc-712746d4-90d2-4912-a697-e6fa9315a987 │ 8.0 TiB  │ minio-k8s20 │ nvme2n1  │ mavenir-testing-february-pool-0-3 │ mavenir-february │ Bounded │
+│ pvc-ab873452-6e13-40dc-b4da-312311c86be5 │ 8.0 TiB  │ minio-k8s20 │ nvme3n1  │ mavenir-testing-february-pool-0-3 │ mavenir-february │ Bounded │
+│ pvc-028f1363-9d4e-4882-97b3-02d44ee4fc45 │ 8.0 TiB  │ minio-k8s20 │ nvme6n1  │ mavenir-testing-february-pool-0-3 │ mavenir-february │ Bounded │
+└──────────────────────────────────────────┴──────────┴─────────────┴──────────┴───────────────────────────────────┴──────────────────┴─────────┘
+```
+
+* Notice each Node is having different disks per server, for example look at one node:
+
+```
+┬─────────────┬──────────┬
+│ NODE        │ DRIVE    │
+┼─────────────┼──────────┼
+│ minio-k8s17 │ nvme4n1  │ <---- Different drive per volume, meaning unique disks.
+│ minio-k8s17 │ nvme5n1  │
+│ minio-k8s17 │ nvme7n1  │
+│ minio-k8s17 │ nvme9n1  │
+```
+
+* To achieve that you may use Node Selector or change the size of the volume
+
+* Also, and FYI the reason is we have to have unique set of disks otherwise IOPS will drop by 50%
+
 ### Steps:
 
 1. Deploy the WARP Service:
