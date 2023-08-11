@@ -5,6 +5,7 @@ Test MinIO with Keycloack as SSO mechanism
 ### Tested:
 
 * Sun Jan 1 2023 -> PASSED!
+* Fri Aug 11 2023 -> PASSED! on version `RELEASE.2023-07-21T21-12-44Z`
 
 ### Inspired from:
 
