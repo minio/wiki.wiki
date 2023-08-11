@@ -68,12 +68,16 @@ Thanks for using kind! 😊
 ```sh
 kubectl apply -k github.com/minio/operator/
 ```
-
+If you need a specific version use 
+```
+kubectl apply -k [github.com/minio/operator/resources/](http://github.com/minio/operator/resources/)\?ref\=v5.0.7
+```
 4. Install the tenant:
 
 ```sh
 kubectl apply -k ~/operator/examples/kustomization/tenant-lite
 ```
+NOTE: you might need to customize build the yaml
 
 5. Since we have one node only, remove one replica from operator so we have only one:
 
