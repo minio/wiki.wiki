@@ -77,7 +77,7 @@ kubectl apply -k [github.com/minio/operator/resources/](http://github.com/minio/
 ```sh
 kubectl apply -k ~/operator/examples/kustomization/tenant-lite
 ```
-NOTE: you might need to customize build the yaml
+NOTE: you might need to kustomize build the Yaml
 
 5. Since we have one node only, remove one replica from operator so we have only one:
 
