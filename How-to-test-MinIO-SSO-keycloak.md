@@ -114,7 +114,6 @@ export MINIO_IDENTITY_OPENID_CLIENT_SECRET="81f55c5f-137f-4d83-82c5-c7fdc73cad5e
 ```
 
 ```sh
-export MINIO_IDENTITY_OPENID_REDIRECT_URI=http://localhost:9001/oauth_callback
 export MINIO_IDENTITY_OPENID_SCOPES="openid,profile,email"
 export MINIO_BROWSER_REDIRECT_URL=http://localhost:9001
 export MINIO_SERVER_URL=http://localhost:9000
