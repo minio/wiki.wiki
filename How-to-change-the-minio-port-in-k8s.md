@@ -12,6 +12,10 @@ To change the minio port in k8s
 
 4. Change MinIO service port from `443` to `6000`:
 
+```sh
+k edit service minio -n <tenant-namespace>
+```
+
 ```yaml
 apiVersion: v1
 kind: Service
