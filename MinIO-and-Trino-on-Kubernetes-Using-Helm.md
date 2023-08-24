@@ -101,6 +101,15 @@ POD_NAME=$(kubectl get pods -l "app=trino,release=example-trino-cluster,componen
 ```
 kubectl port-forward $POD_NAME 8080:8080
 ```
-### 3. Access Trino UI and Console:
+### 3. Download and access trino cli
+Make sure to have a jaava runtime installed before downloading
 
-Find the external IP or domain provided during installation and access the Trino UI and console via a web browser.
+```sh
+wget https://repo1.maven.org/maven2/io/trino/trino-cli/424/trino-cli-424-executable.jar -O trino
+```
+```sh
+chmod +x ./trino
+```
+```sh
+ ./trino --server http://localhost:8080
+```
