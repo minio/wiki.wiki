@@ -113,3 +113,4 @@ chmod +x ./trino
 ```sh
  ./trino --server http://localhost:8080
 ```
+Run queries
