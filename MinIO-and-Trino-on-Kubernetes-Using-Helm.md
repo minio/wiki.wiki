@@ -70,18 +70,18 @@ configProperties: |-
   http-server.http.port=8080
   query.max-memory=5GB
   query.max-memory-per-node=1GB
-  query.max-total-memory-per-node=2GB
 
-  minio.endpoints=https://minio.tenant-ns.svc.cluster.local:9443
-  minio.access-key=$CONSOLE_ACCESS_KEY
-  minio.secret-key=$CONSOLE_SECRET_KEY
-  minio.path-style-access=true
-  minio.secure=true
+  hive.metastore=file
+  hive.s3-file-system-type=TRINO
+  hive.metastore.catalog.dir=s3://datalake/
+  hive.s3.aws-access-key=18ON6V75D8HQGJIHADVL
+  hive.s3.aws-secret-key=xdDlV1PTVBXgQQfc39seq1g3rlwKcSAa7tKZoom7
+  hive.s3.endpoint=minio.tenant-ns.svc.cluster.local
+  hive.s3.path-style-access=true
+  hive.s3select-pushdown.enabled=true
+  hive.s3.ssl.enabled=false
 
-  connector.name=minio
-  minio.buckets-schema=default
-  minio.schema=openlake
-
+  # Other properties for your configuration
 ```
 Replace $CONSOLE_ACCESS_KEY and $CONSOLE_SECRET_KEY with the actual values or the references you have.
 
