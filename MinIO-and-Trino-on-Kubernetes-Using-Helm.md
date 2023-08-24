@@ -72,7 +72,7 @@ configProperties: |-
   query.max-memory-per-node=1GB
   query.max-total-memory-per-node=2GB
 
-  minio.endpoints=https://minio-service.tenant-ns.svc.cluster.local:9443
+  minio.endpoints=https://minio.tenant-ns.svc.cluster.local:9443
   minio.access-key=$CONSOLE_ACCESS_KEY
   minio.secret-key=$CONSOLE_SECRET_KEY
   minio.path-style-access=true
