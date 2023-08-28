@@ -41,3 +41,7 @@ In case above WorkAround does not work, you can try to renew the certificates, (
 5. Re-start the minio sts and get back to running tenants.
 
 Now and finally, if this is just because new cert is needed from the customer side, then all is needed is a new cert that they can push.
+
+### Conclusion:
+
+At the end, please solve the issue on current old version, then upgrade Operator version to latest so that we don't face this issue again.
