@@ -9,7 +9,7 @@ Before you start, ensure you have the following prerequisites in place:
 ### 1. Create a Kind Cluster:
 Create a Kubernetes cluster using Kind. Use the kind-config.yml file for your desired cluster configuration.
 ```sh
-kind create cluster --config kind-config.yml
+kind create cluster --config kind-config.yaml
 ```
 
 ### 2. Deploy MinIO Operator:
