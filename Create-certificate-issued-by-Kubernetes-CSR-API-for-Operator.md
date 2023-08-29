@@ -29,7 +29,7 @@ openssl req -new -key private.key -out curve.csr \
 
 Get the csr in base64
 ```sh
-cat curve.csr | base64
+base64 curve.csr
 ```
 Copy this inside a csr-manual.yaml file
 
