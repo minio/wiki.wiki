@@ -34,7 +34,6 @@ base64 curve.csr
 Copy this inside a csr-manual.yaml file
 
 ```yaml
-#csr-manual.yaml
 apiVersion: certificates.k8s.io/v1
 kind: CertificateSigningRequest
 metadata:
