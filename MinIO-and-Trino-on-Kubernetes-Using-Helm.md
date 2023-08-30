@@ -6,6 +6,12 @@ In this tutorial, we'll deploy a cohesive system that allow distributed SQL quer
 - `kubectl`: Kubernetes command-line tool.
 - `helm`: Helm package manager for Kubernetes.
 
+
+if you don't want to go through or understand a long set of instructions, simply run:
+```bash
+bash scripts/up.sh
+```
+
 ### Components Overview:
 
 1. **Minio**: 
@@ -22,7 +28,7 @@ In this tutorial, we'll deploy a cohesive system that allow distributed SQL quer
 
 4. **Redis**:
 
-   - **Purpose**: In this setup, Redis seems to be used for storing table schemas for Trino. Redis is an in-memory data structure store that can be used as a database and supports various data structures.
+   - **Purpose**: In this setup, Redis for storing table schemas for Trino.  
 
 5. **Trino**:
 
@@ -76,6 +82,10 @@ Ensure to review and adjust configurations as needed, especially from a security
 
 
 ### Testing the connection between Minio and Trino
+
+```bash
+SHOW CATALOGS;
+```
 
 ```bash
 SHOW SCHEMAS IN minio;
