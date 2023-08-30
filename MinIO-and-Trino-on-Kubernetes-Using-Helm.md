@@ -6,6 +6,11 @@ In this tutorial, we'll deploy a cohesive system that allow distributed SQL quer
 - `kubectl`: Kubernetes command-line tool.
 - `helm`: Helm package manager for Kubernetes.
 
+### Initial setup
+```bash
+git clone https://github.com/r-scheele/trino-on-kubernetes.git
+cd trino-on-kubernetes
+```
 
 if you don't want to go through or understand a long set of instructions, simply run:
 ```bash
@@ -48,7 +53,7 @@ bash scripts/up.sh
 3. **Add helm repositories**:
    ```bash
    helm repo add bitnami https://charts.bitnami.com/bitnami || true
-helm repo add trino https://trinodb.github.io/charts/ || true
+   helm repo add trino https://trinodb.github.io/charts/ || true
    ```
 4. **Deploy Minio**:
    Store large datasets for querying with Trino:
@@ -62,7 +67,7 @@ helm repo add trino https://trinodb.github.io/charts/ || true
    ```
    Deploy Hive Metastore:
    ```bash
-  helm upgrade --install my-hive-metastore -n trino -f hive-metastore/values.yaml ./charts/hive-metastore
+   helm upgrade --install my-hive-metastore -n trino -f hive-metastore/values.yaml ./charts/hive-metastore
    ```
 6. **Deploy Redis**:
    Redis will store table schemas for Trino in this setup:
@@ -82,6 +87,11 @@ Ensure to review and adjust configurations as needed, especially from a security
 
 
 ### Testing the connection between Minio and Trino
+
+Let's run the trino shell
+```bash
+kubectl exec -it deploy/my-trino-coordinator -n trino -- trino
+``
 
 ```bash
 SHOW CATALOGS;
