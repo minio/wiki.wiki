@@ -139,3 +139,7 @@ SHOW SCHEMAS IN minio;
 (3 rows)
 ```
 
+Run the following command to bring down the pods:
+```bash
+bash scripts/down.sh
+```
