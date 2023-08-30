@@ -91,7 +91,7 @@ Ensure to review and adjust configurations as needed, especially from a security
 Let's run the trino shell
 ```bash
 kubectl exec -it deploy/my-trino-coordinator -n trino -- trino
-``
+```
 
 ```bash
 SHOW CATALOGS;
