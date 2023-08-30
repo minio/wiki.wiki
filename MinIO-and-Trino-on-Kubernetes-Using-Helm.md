@@ -1,116 +1,121 @@
-Prerequisites
-Before you start, ensure you have the following prerequisites in place:
+## Setting up Minio and Trino on Kubernetes
 
-- Helm installed and configured on your local system.
-- kubectl configured to connect to your Kubernetes cluster.
+In this tutorial, we'll deploy a cohesive system that allow distributed SQL querying across large datasets store in Minio, with Trino leveraging metadata from Hive Metastore and table schemas from Redis.
 
-## Deploy minio
+### Prerequisites:
+- `kubectl`: Kubernetes command-line tool.
+- `helm`: Helm package manager for Kubernetes.
 
-### 1. Create a Kind Cluster:
-Create a Kubernetes cluster using Kind. Use the kind-config.yml file for your desired cluster configuration.
-```sh
-kind create cluster --config kind-config.yaml
-```
+### Components Overview:
 
-### 2. Deploy MinIO Operator:
-```sh
-kubectl minio init
-```
-### 3. Create a MinIO Tenant:
+1. **Minio**: 
+   
+   - **Purpose**: Minio is an open-source, high-performance object storage service. It is designed to be compatible with Amazon's S3 storage service. Minio can be used to store large datasets, like the ones typically analyzed by Trino.
 
-- Create a new namespace for the MinIO tenant:
-```sh
-kubectl create ns tenant-ns
-```
-- Deploy a MinIO tenant with the specified resources and capacity:
-```sh
-kubectl minio tenant create tenant-1 --servers 4 --volumes 4 --capacity 4Gi --namespace tenant-ns
-```
-### 4. Get MinIO Tenant Credentials:
-```sh
-export CONSOLE_ACCESS_KEY=$(kubectl get secrets/tenant-1-user-1 -n tenant-ns -oyaml | yq '.data."CONSOLE_ACCESS_KEY"' | base64 -d)
-export CONSOLE_SECRET_KEY=$(kubectl get secrets/tenant-1-user-1 -n tenant-ns -oyaml | yq '.data."CONSOLE_SECRET_KEY"' | base64 -d)
-```
-### 5. Port Forward to MinIO Service:
-```sh
-kubectl port-forward svc/minio -n tenant-ns 9443:443
-```
-### 6. Create an Alias and Sample Bucket:
-```
-mc alias set myminio https://localhost:9443/ $CONSOLE_ACCESS_KEY $CONSOLE_SECRET_KEY --insecure
-mc mb myminio/openlake --insecure
-```
+2. **Hive Metastore**:
 
-## Deploy Trino using Helm
+   - **Purpose**: Hive Metastore is a service that stores metadata for Hive tables (like table schema). Trino can use Hive Metastore to determine the schema of tables when querying datasets.
 
-### 1. Add Trino Helm Repository:
-```sh
-helm repo add trino https://trinodb.github.io/charts
-```
-### 2. Create a configuration file with minio details
+3. **PostgreSQL for Hive Metastore**:
 
-```
-## example.yaml
+   - **Purpose**: This is the database backend for the Hive Metastore. It's where the metadata is actually stored.
+
+4. **Redis**:
+
+   - **Purpose**: In this setup, Redis seems to be used for storing table schemas for Trino. Redis is an in-memory data structure store that can be used as a database and supports various data structures.
+
+5. **Trino**:
+
+   - **Purpose**: Trino (formerly known as Presto) is a high-performance, distributed SQL query engine. It allows querying data across various data sources like SQL databases, NoSQL databases, and even object storage like Minio.
+
+### Step-by-Step Guide:
+
+1. **Create the Kubernetes Namespace**:
+   ```bash
+   kubectl create namespace trino --dry-run=client -o yaml | kubectl apply -f -
+   ```
+2. **Create a Secret for Redis Table Definition**:
+   Store table schemas for Trino:
+   ```bash
+   kubectl create secret generic redis-table-definition --from-file=redis/test.json -n trino || true
+   ```
+3. **Add helm repositories**:
+   ```bash
+   helm repo add bitnami https://charts.bitnami.com/bitnami || true
+helm repo add trino https://trinodb.github.io/charts/ || true
+   ```
+4. **Deploy Minio**:
+   Store large datasets for querying with Trino:
+   ```bash
+   helm upgrade --install my-minio bitnami/minio -n trino -f minio/values.yaml
+   ```
+5. **Set Up Hive Metastore with PostgreSQL**:
+   Store metadata for Hive tables, which Trino uses to determine table schema:
+   ```bash
+   helm upgrade --install hive-metastore-postgresql bitnami/postgresql -n trino -f hive-metastore-postgresql/values.yaml
+   ```
+   Deploy Hive Metastore:
+   ```bash
+  helm upgrade --install my-hive-metastore -n trino -f hive-metastore/values.yaml ./charts/hive-metastore
+   ```
+6. **Deploy Redis**:
+   Redis will store table schemas for Trino in this setup:
+   ```bash
+   helm upgrade --install my-redis bitnami/redis -n trino -f redis/values.yaml
+   ```
+7. **Deploy Trino**:
+   Deploy the distributed SQL query engine:
+   ```bash
+   helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f trino/values.yaml
+   ```
+8. **Verify Your Deployments**:
+   ```bash
+   kubectl get pods -n trino
+   ```
+Ensure to review and adjust configurations as needed, especially from a security standpoint.
 
 
-image:
-  tag: "424"
-server:
-  workers: 3
-coordinator:
-  jvm:
-    maxHeapSize: "8G"
-worker:
-  jvm:
-    maxHeapSize: "8G"
+### Testing the connection between Minio and Trino
 
-configProperties: |-
-  coordinator=true
-  node-scheduler.include-coordinator=false
-  http-server.http.port=8080
-  query.max-memory=5GB
-  query.max-memory-per-node=1GB
-
-  hive.metastore=file
-  hive.s3-file-system-type=TRINO
-  hive.metastore.catalog.dir=s3://datalake/
-  hive.s3.aws-access-key=18ON6V75D8HQGJIHADVL
-  hive.s3.aws-secret-key=xdDlV1PTVBXgQQfc39seq1g3rlwKcSAa7tKZoom7
-  hive.s3.endpoint=minio.tenant-ns.svc.cluster.local
-  hive.s3.path-style-access=true
-  hive.s3select-pushdown.enabled=true
-  hive.s3.ssl.enabled=false
-
-  # Other properties for your configuration
-```
-Replace $CONSOLE_ACCESS_KEY and $CONSOLE_SECRET_KEY with the actual values or the references you have.
-
-### 3. Deploy Trino using Helm by specifying this file.
-```sh
-helm install -f example.yaml example-trino-cluster trino/trino
+```bash
+SHOW SCHEMAS IN minio;
 ```
 
-## Executing queries
+```bash
+       Schema
+--------------------
+ default
+ information_schema
+```
 
-### 1. Store the coordinator pod name in a shell variable called POD_NAME.
-```
-POD_NAME=$(kubectl get pods -l "app=trino,release=example-trino-cluster,component=coordinator" -o name)
+```bash
+CREATE SCHEMA minio.tiny
+WITH (location = 's3a://tiny/');
 ```
 
-### 2. Create the tunnel from the coordinator pod to the client.
+```bash
+CREATE TABLE minio.tiny.customer
+WITH (
+    format = 'ORC',
+    external_location = 's3a://tiny/customer/'
+) 
+AS SELECT * FROM tpch.tiny.customer;
 ```
-kubectl port-forward $POD_NAME 8080:8080
-```
-### 3. Download and access trino cli
-Make sure to have a jaava runtime installed before downloading
 
-```sh
-wget https://repo1.maven.org/maven2/io/trino/trino-cli/424/trino-cli-424-executable.jar -O trino
+```bash
+SELECT * FROM minio.tiny.customer LIMIT 50;
 ```
-```sh
-chmod +x ./trino
+
+```bash
+SHOW SCHEMAS IN minio;
 ```
-```sh
- ./trino --server http://localhost:8080
+
+```bash
+       Schema
+--------------------
+ default
+ information_schema
+ tiny
+(3 rows)
 ```
-Run queries
+
