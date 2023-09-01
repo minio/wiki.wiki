@@ -202,6 +202,12 @@ da3s1vVvi8jHL/a0urhBdicC88cr
 
 <img width="989" alt="Screenshot 2023-04-15 at 2 08 09 PM" src="https://user-images.githubusercontent.com/6667358/232246140-0371dae1-a0be-43e4-806c-b861021f9f39.png">
 
+<img width="662" alt="Screenshot 2023-09-01 at 1 33 50 PM" src="https://github.com/cniackz/public/assets/6667358/5739bca1-b3b6-4643-aa75-c2a10ad921a8">
+
+<img width="662" alt="Screenshot 2023-09-01 at 1 33 55 PM" src="https://github.com/cniackz/public/assets/6667358/45ab4959-4e1f-48d4-bca0-2c01fd043baa">
+
+<img width="370" alt="Screenshot 2023-09-01 at 1 34 02 PM" src="https://github.com/cniackz/public/assets/6667358/4e30ec82-c6d3-4694-b6b9-74c780b11980">
+
 9. Now you can create the alias as if you were inside the cluster:
 
 ```sh
