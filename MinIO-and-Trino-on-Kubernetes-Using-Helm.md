@@ -1,5 +1,29 @@
 ## Setting up Minio and Trino on Kubernetes
 
+## Table of Contents
+
+- [Setting up Minio and Trino on Kubernetes](#setting-up-minio-and-trino-on-kubernetes)
+  - [Prerequisites](#prerequisites)
+  - [Initial Setup](#initial-setup)
+  - [Components Overview](#components-overview)
+    - [Minio](#minio)
+    - [Hive Metastore](#hive-metastore)
+    - [PostgreSQL for Hive Metastore](#postgresql-for-hive-metastore)
+    - [Redis](#redis)
+    - [Trino](#trino)
+  - [Step-by-Step Guide](#step-by-step-guide)
+    - [Create the Kubernetes Namespace](#create-the-kubernetes-namespace)
+    - [Create a Secret for Redis Table Definition](#create-a-secret-for-redis-table-definition)
+    - [Add Helm Repositories](#add-helm-repositories)
+    - [Deploy Minio](#deploy-minio)
+    - [Set Up Hive Metastore with PostgreSQL](#set-up-hive-metastore-with-postgresql)
+    - [Deploy Redis](#deploy-redis)
+    - [Deploy Trino](#deploy-trino)
+    - [Verify Your Deployments](#verify-your-deployments)
+  - [Testing the Connection Between Minio and Trino](#testing-the-connection-between-minio-and-trino)
+  - [Common Issues](#common-issues)
+
+
 In this tutorial, we'll deploy a cohesive system that allow distributed SQL querying across large datasets store in Minio, with Trino leveraging metadata from Hive Metastore and table schemas from Redis.
 
 ### Prerequisites:
@@ -143,3 +167,11 @@ Run the following command to bring down the pods:
 ```bash
 bash scripts/down.sh
 ```
+
+
+### Common Issues
+1. Pod Failures: If any pods are in a failing state after deployment, check their logs using `kubectl logs <POD_NAME> -n trino`.
+
+2. Helm Issues: Ensure that you have the correct versions of `Helm` and `kubectl` and that the helm repositories are accessible and not deprecated.
+
+3. Configuration Changes: If you encounter issues related to configurations, especially for security, review the respective `values.yaml` files for each component.
