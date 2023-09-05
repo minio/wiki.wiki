@@ -218,8 +218,4 @@ kubectl delete namespace trino
 ```
 
 ### Common Issues
-1. Pod Failures: If any pods are in a failing state after deployment, check their logs using `kubectl logs <POD_NAME> -n trino`.
-
-2. Helm Issues: Ensure that you have the correct versions of `Helm` and `kubectl` and that the helm repositories are accessible and not deprecated.
-
-3. Configuration Changes: If you encounter issues related to configurations, especially for security, review the respective `values.yaml` files for each component.
+If you encounter issues related to configurations, especially for security, review the respective `values.yaml` files for each component.
