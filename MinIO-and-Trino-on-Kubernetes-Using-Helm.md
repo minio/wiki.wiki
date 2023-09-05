@@ -71,7 +71,7 @@ helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f
 
 1. **Minio**: 
    
-   - **Purpose**: Minio is an open-source, high-performance object storage service. It is designed to be compatible with Amazon's S3 storage service. Minio can be used to store large datasets, like the ones typically analyzed by Trino.
+   - **Purpose**: Minio can be used to store large datasets, like the ones typically analyzed by Trino.
 
 2. **Hive Metastore**:
 
