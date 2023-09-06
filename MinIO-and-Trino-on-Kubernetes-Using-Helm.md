@@ -136,6 +136,12 @@ helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f
 Ensure to review and adjust configurations as needed, especially from a security standpoint.
 
 
+To disable Certificate checking for S3 connections, update your `values.yaml` file's additionalCatalogs section, with the following property:
+
+```
+ hive.s3.ssl.enabled=false
+```
+
 ### Testing the connection between Minio and Trino
 
 Let's run the trino shell
