@@ -144,7 +144,19 @@ To disable Certificate checking for S3 connections, update your `values.yaml` fi
 
 ### Testing the connection between Minio and Trino
 
-Let's run the trino shell
+Access the application URL in your browser
+
+```bash
+  export POD_NAME=$(kubectl get pods --namespace trino -l "app=trino,release=my-trino,component=coordinator" -o jsonpath="{.items[0].metadata.name}")
+```
+```bash
+kubectl port-forward $POD_NAME 8080:8080
+```
+Visit http://127.0.0.1:8080 to use the UI.
+
+<img width="1512" alt="Screenshot 2023-09-06 at 12 43 45" src="https://github.com/minio/wiki/assets/67229938/12b48ad8-d351-4bd1-95df-005c8aadbcd8">
+
+Or run the trino shell
 ```bash
 kubectl exec -it deploy/my-trino-coordinator -n trino -- trino
 ```
