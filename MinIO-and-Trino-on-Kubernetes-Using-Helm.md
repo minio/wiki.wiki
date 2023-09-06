@@ -135,7 +135,7 @@ helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f
    ```
 Ensure to review and adjust configurations as needed, especially from a security standpoint.
 
-
+**Optional**
 To disable Certificate checking for S3 connections, update your `values.yaml` file's additionalCatalogs section, with the following property:
 
 ```
@@ -226,7 +226,7 @@ kubectl delete namespace trino
 ### Common Issues
 If you encounter issues related to configurations, especially for security, review the respective `values.yaml` files for each component.
 
-### You might want to connect Trino to Minio using HTTPS
+### You might want to connect Trino to Minio using HTTPS - **Optional**
 
 1. **Extract MinIO's certificate using `openssl`:**
 ```bash
@@ -286,3 +286,4 @@ Apply the changes:
 ```bash
    helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f trino/values.yaml
 ```
+This is a basic setup, and might require you to adjust the configurations a bit. 
