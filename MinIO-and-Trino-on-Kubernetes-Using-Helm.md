@@ -225,3 +225,64 @@ kubectl delete namespace trino
 
 ### Common Issues
 If you encounter issues related to configurations, especially for security, review the respective `values.yaml` files for each component.
+
+### You might want to connect Trino to Minio using HTTPS
+
+1. **Extract MinIO's certificate using `openssl`:**
+```bash
+   kubectl port-forward <POD NAME> PORT:PORT
+```
+
+```bash
+   echo | openssl s_client -connect MINIO_ENDPOINT:MINIO_PORT | openssl x509 > minio-cert.pem
+```
+Replace MINIO_ENDPOINT and MINIO_PORT with the appropriate values.
+
+2. **Create a Truststore for Trino:**
+Import the MinIO certificate into a new Java truststore
+```bash
+   keytool -import -alias minio -file minio-cert.pem -keystore trino-truststore.jks
+```
+This will prompt you for a password. Remember it as you'll need it in the subsequent steps.
+
+3. **Create a Kubernetes Secret for the Truststore:**
+```bash
+   kubectl create secret generic trino-truststore --from-file=trino-truststore.jks
+```
+4. **Update the values.yaml for Trino Helm Chart:**
+You need to modify your values.yaml to mount the truststore and configure Trino to use it:
+
+```bash
+# ... (rest of your values.yaml content)
+
+secretMounts:
+  - name: trino-truststore
+    path: "/etc/trino/truststore"
+    secretName: trino-truststore
+
+# ...
+
+# Add to the 'config' or similar section in your helm chart:
+config:
+  http-server.https.enabled: "true"
+  http-server.https.port: "8443"
+  http-server.https.keystore.path: "/etc/trino/tls/trino.jks"
+  http-server.https.keystore.key: "<password>"
+  internal-communication.https.enabled: "true"
+  internal-communication.https.keystore.path: "/etc/trino/tls/trino.jks"
+  internal-communication.https.keystore.key: "<password>"
+  internal-communication.https.truststore.path: "/etc/trino/truststore/trino-truststore.jks"
+  internal-communication.https.truststore.key: "<truststore-password>"
+
+# ... (rest of your values.yaml)
+
+```
+
+Replace `<password>` with the password you used when creating the JKS. Replace `<truststore-password>` with the password you set when creating the truststore.
+
+5. **Upgrade Helm Release:**
+Apply the changes:
+
+```bash
+   helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f trino/values.yaml
+```
