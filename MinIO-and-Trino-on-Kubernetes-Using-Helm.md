@@ -172,6 +172,7 @@ To disable Certificate checking for S3 connections, update your `values.yaml` fi
 ```
 
 **Create an alias for the tenant and create a sample bucket**
+Use the credentials from above
 ```bash
    mc alias set my-minio https://localhost:9443/ BBT4GY4P028M7SMBC6Y9 ZGkSh84bAtQfG69aZxP4HGHyACG0aMtkLb3XSwEG --insecure
 ```
