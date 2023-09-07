@@ -44,6 +44,8 @@ bash scripts/up.sh
 Here's the content of `up.sh`
 
 ```bash
+#!/bin/sh
+
 set -euo pipefail
 
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -57,15 +59,30 @@ kubectl create secret generic redis-table-definition --from-file=redis/test.json
 helm repo add bitnami https://charts.bitnami.com/bitnami || true
 helm repo add trino https://trinodb.github.io/charts/ || true
 
-
-helm upgrade --install my-minio bitnami/minio -n trino -f minio/values.yaml
+kubectl minio init -n trino
+kubectl minio tenant create tenant-1 --servers 4 --volumes 4 --capacity 4Gi -n trino
 helm upgrade --install hive-metastore-postgresql bitnami/postgresql -n trino -f hive-metastore-postgresql/values.yaml
 helm upgrade --install my-hive-metastore -n trino -f hive-metastore/values.yaml ./charts/hive-metastore
 helm upgrade --install my-redis bitnami/redis -n trino -f redis/values.yaml
-helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f trino/values.yaml
+
 )
 
+
 ```
+
+Copy the credentials displayed by minio operator, and update the `trino/values.yaml` file
+
+```yaml
+    hive.s3.aws-access-key=BBT4GY4P028M7SMBC6Y9
+    hive.s3.aws-secret-key=ZGkSh84bAtQfG69aZxP4HGHyACG0aMtkLb3XSwEG
+```
+
+Run the following command to install Trino
+```bash
+   helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f trino/values.yaml
+```
+
+*You can skip to the testing section from here**
 
 ### Components Overview:
 
@@ -144,7 +161,21 @@ To disable Certificate checking for S3 connections, update your `values.yaml` fi
 
 ### Testing the connection between Minio and Trino
 
-Access the application URL in your browser
+**Port froward to the minio service of tenant**
+```bash
+   kubectl port-forward svc/minio -n trino 9443:443
+```
+
+**Create an alias for the tenant and create a sample bucket**
+```bash
+   mc alias set my-minio https://localhost:9443/ BBT4GY4P028M7SMBC6Y9 ZGkSh84bAtQfG69aZxP4HGHyACG0aMtkLb3XSwEG --insecure
+```
+```bash
+   mc mb my-minio/tiny --insecure
+```
+
+
+**To access Trino UI in the browser**
 
 ```bash
   export POD_NAME=$(kubectl get pods --namespace trino -l "app=trino,release=my-trino,component=coordinator" -o jsonpath="{.items[0].metadata.name}")
