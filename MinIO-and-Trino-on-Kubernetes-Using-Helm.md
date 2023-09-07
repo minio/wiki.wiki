@@ -44,8 +44,6 @@ bash scripts/up.sh
 Here's the content of `up.sh`
 
 ```bash
-#!/bin/sh
-
 set -euo pipefail
 
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -59,27 +57,16 @@ kubectl create secret generic redis-table-definition --from-file=redis/test.json
 helm repo add bitnami https://charts.bitnami.com/bitnami || true
 helm repo add trino https://trinodb.github.io/charts/ || true
 
-kubectl minio init -n trino
-kubectl minio tenant create tenant-1 --servers 4 --volumes 4 --capacity 4Gi -n trino
+
+helm upgrade --install my-minio bitnami/minio -n trino -f minio/values.yaml
 helm upgrade --install hive-metastore-postgresql bitnami/postgresql -n trino -f hive-metastore-postgresql/values.yaml
 helm upgrade --install my-hive-metastore -n trino -f hive-metastore/values.yaml ./charts/hive-metastore
 helm upgrade --install my-redis bitnami/redis -n trino -f redis/values.yaml
-
+helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f trino/values.yaml
 )
 
 
-```
 
-Copy the credentials displayed by minio operator, and update the `trino/values.yaml` file
-
-```yaml
-    hive.s3.aws-access-key=BBT4GY4P028M7SMBC6Y9
-    hive.s3.aws-secret-key=ZGkSh84bAtQfG69aZxP4HGHyACG0aMtkLb3XSwEG
-```
-
-Run the following command to install Trino
-```bash
-   helm upgrade --install my-trino trino/trino --version 0.7.0 --namespace trino -f trino/values.yaml
 ```
 
 *You can skip to the testing section from here**
@@ -174,7 +161,7 @@ To disable Certificate checking for S3 connections, update your `values.yaml` fi
 **Create an alias for the tenant and create a sample bucket**
 Use the credentials from above
 ```bash
-   mc alias set my-minio https://localhost:9443/ BBT4GY4P028M7SMBC6Y9 ZGkSh84bAtQfG69aZxP4HGHyACG0aMtkLb3XSwEG --insecure
+   mc alias set my-minio https://localhost:9443/ minio_access_key minio_secret_key --insecure
 ```
 ```bash
    mc mb my-minio/tiny --insecure
@@ -194,6 +181,7 @@ Visit http://127.0.0.1:8080 to use the UI.
 <img width="1512" alt="Screenshot 2023-09-06 at 12 43 45" src="https://github.com/minio/wiki/assets/67229938/12b48ad8-d351-4bd1-95df-005c8aadbcd8">
 
 Or run the trino shell
+
 ```bash
 kubectl exec -it deploy/my-trino-coordinator -n trino -- trino
 ```
