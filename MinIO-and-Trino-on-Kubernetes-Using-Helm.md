@@ -125,8 +125,13 @@ Run the following command to install Trino
 4. **Deploy Minio**:
    Store large datasets for querying with Trino:
    ```bash
-   helm upgrade --install my-minio bitnami/minio -n trino -f minio/values.yaml
+   kubectl minio init -n trino
    ```
+
+   ```bash
+   kubectl minio tenant create tenant-1 --servers 4 --volumes 4 --capacity 4Gi -n trino
+   ```
+
 5. **Set Up Hive Metastore with PostgreSQL**:
    Store metadata for Hive tables, which Trino uses to determine table schema:
    ```bash
