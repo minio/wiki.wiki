@@ -33,3 +33,20 @@ INFO[0051]   Found ClusterServiceVersion "default/minio-directpv-operator-rhmp.v
 INFO[0081]   Found ClusterServiceVersion "default/minio-directpv-operator-rhmp.v4.0.7" phase: Succeeded 
 INFO[0081] OLM has successfully installed "minio-directpv-operator-rhmp.v4.0.7" 
 ```
+
+### Result with Harsha images:
+```sh
+Cesars-MacBook-Pro:~ cniackz$ operator-sdk run bundle quay.io/minio/directpv-operator-bundle:v4.0.7 --index-image=quay.io/operator-framework/opm:v1.23.0
+WARN[0036] quay.io/operator-framework/opm:v1.23.0 is a SQLite index image. SQLite based index images are being deprecated and will be removed in a future release, please migrate your catalogs to the new File-Based Catalog format 
+INFO[0054] Created registry pod: quay-io-minio-directpv-operator-bundle-v4-0-7 
+INFO[0054] Created CatalogSource: minio-directpv-operator-rhmp-catalog 
+INFO[0054] OperatorGroup "operator-sdk-og" created      
+INFO[0054] Created Subscription: minio-directpv-operator-rhmp-v4-0-7-sub 
+INFO[0067] Approved InstallPlan install-88nqr for the Subscription: minio-directpv-operator-rhmp-v4-0-7-sub 
+INFO[0067] Waiting for ClusterServiceVersion "default/minio-directpv-operator-rhmp.v4.0.7" to reach 'Succeeded' phase 
+INFO[0067]   Waiting for ClusterServiceVersion "default/minio-directpv-operator-rhmp.v4.0.7" to appear 
+INFO[0069]   Found ClusterServiceVersion "default/minio-directpv-operator-rhmp.v4.0.7" phase: Pending 
+INFO[0071]   Found ClusterServiceVersion "default/minio-directpv-operator-rhmp.v4.0.7" phase: Installing 
+INFO[0102]   Found ClusterServiceVersion "default/minio-directpv-operator-rhmp.v4.0.7" phase: Succeeded 
+INFO[0102] OLM has successfully installed "minio-directpv-operator-rhmp.v4.0.7" 
+```
