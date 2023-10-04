@@ -2,6 +2,10 @@
 
 To document how to use the community helm chart.
 
+### Documentation:
+
+* https://github.com/minio/minio/tree/master/helm/minio#upgrading-the-chart
+
 ### Pre-Steps:
 
 1. You need a Healthy k8s Cluster ready with 4 nodes. You can use Kind in your laptop for this matter and for testing!. For example:
