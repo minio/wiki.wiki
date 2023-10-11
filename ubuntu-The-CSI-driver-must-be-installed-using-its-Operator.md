@@ -311,6 +311,12 @@ oc config view --raw > kubeconfig.yaml
 * [manifest.yaml](https://github.com/Praveenrajmani/redhat-certification/blob/main/manifest.yaml)
 * [storageclass.yaml](https://github.com/Praveenrajmani/redhat-certification/blob/main/storageclass.yaml)
 
+3. Run test from [run tests](https://redhat-connect.gitbook.io/openshift-badges/badges/container-storage-interface-csi-1/workflow/running-the-csi-tests)
 
+* Login: https://access.redhat.com/RegistryAuthentication
+
+```sh
+podman run -v `pwd`:/data:z --rm -it registry.redhat.io/openshift4/ose-tests sh -c "KUBECONFIG=/home/ccelis/directpv/operator/examples/kubeconfig.yaml TEST_CSI_DRIVER_FILES=/home/ccelis/directpv/operator/examples/manifest.yaml /usr/bin/openshift-tests run openshift/csi --junit-dir /home/ccelis/directpv/operator/examples/results"
+```
 
 
