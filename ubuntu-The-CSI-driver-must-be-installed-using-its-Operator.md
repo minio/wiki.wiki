@@ -298,7 +298,13 @@ pvc-50f94d13-df5e-40ee-a809-d9311d901fbb   30Gi       RWX            Delete     
 
 ```
 
+### To run CSI Tests:
 
+1. Create the access file:
+
+```yaml
+oc config view --raw > kubeconfig.yaml
+```
 
 
 
