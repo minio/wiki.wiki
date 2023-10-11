@@ -280,7 +280,7 @@ oc adm policy add-scc-to-user privileged -n minio -z minio-sa
 ```
 
 ```sh
-ccelis@asus:~$ k directpv info
+$ k directpv info
 ┌──────────────────────┬──────────┬───────────┬─────────┬────────┐
 │ NODE                 │ CAPACITY │ ALLOCATED │ VOLUMES │ DRIVES │
 ├──────────────────────┼──────────┼───────────┼─────────┼────────┤
@@ -291,7 +291,7 @@ ccelis@asus:~$ k directpv info
 ```
 
 ```sh
-ccelis@asus:~$ oc get pv 
+$ oc get pv 
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                                 STORAGECLASS                   REASON   AGE
 pvc-0f0d955b-5169-4a49-9f25-6dac17a172c0   64Mi       RWO            Delete           Bound    minio/export-minio-1696440903-0                       directpv-min-io                         3m59s
 pvc-50f94d13-df5e-40ee-a809-d9311d901fbb   30Gi       RWX            Delete           Bound    openshift-image-registry/crc-image-registry-storage   crc-csi-hostpath-provisioner            15d
