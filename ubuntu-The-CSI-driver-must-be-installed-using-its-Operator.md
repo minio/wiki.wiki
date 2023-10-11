@@ -306,5 +306,11 @@ pvc-50f94d13-df5e-40ee-a809-d9311d901fbb   30Gi       RWX            Delete     
 oc config view --raw > kubeconfig.yaml
 ```
 
+2. Get these files:
+
+* [manifest.yaml](https://github.com/Praveenrajmani/redhat-certification/blob/main/manifest.yaml)
+* [storageclass.yaml](https://github.com/Praveenrajmani/redhat-certification/blob/main/storageclass.yaml)
+
+
 
 
