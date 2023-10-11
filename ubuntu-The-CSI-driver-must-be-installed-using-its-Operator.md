@@ -323,4 +323,4 @@ podman login registry.redhat.io
 podman run -v `pwd`:/data:z --rm -it registry.redhat.io/openshift4/ose-tests sh -c "KUBECONFIG=/home/ccelis/directpv/operator/examples/kubeconfig.yaml TEST_CSI_DRIVER_FILES=/home/ccelis/directpv/operator/examples/manifest.yaml /usr/bin/openshift-tests run openshift/csi --junit-dir /home/ccelis/directpv/operator/examples/results"
 ```
 
-
+```sh
