@@ -26,3 +26,8 @@ To help document the mapping of Operator and MinIO
 $ git reset --hard 2245c4ef5559501b762c8e5fec6bcbfa4b1ebf11
 HEAD is now at 2245c4ef Release 5.0.5 (#1619)
 ```
+
+```sh
+$ git reset --hard 2e00f1378a4f22d706d353831cf5b376e49faa4c
+HEAD is now at 2e00f137 Release 5.0.4 (#1582)
+```
