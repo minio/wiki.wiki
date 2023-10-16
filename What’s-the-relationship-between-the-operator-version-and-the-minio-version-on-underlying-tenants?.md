@@ -93,3 +93,8 @@ HEAD is now at fe9befe2 Release v4.4.28 (#1227)
 $ git reset --hard 7aaea41599e01514da86307d2b7d3cad4212fbed
 HEAD is now at 7aaea415 Release v4.4.27 (#1221)
 ```
+
+```sh
+$ git reset --hard fee30075ad6c5e15bbc87dbd55253989169c2f0a
+HEAD is now at fee30075 Release v4.4.26 (#1210)
+```
