@@ -224,3 +224,8 @@ HEAD is now at 86a57b52 Release v4.4.6 (#1006)
 $ git reset --hard 485e4e32fe910279f0bc13bf41c32d0e5e451639
 HEAD is now at 485e4e32 Release v4.4.5 (#999)
 ```
+
+```sh
+$ git reset --hard 86ec304cb27d89374913893bc91540cde0c713fc
+HEAD is now at 86ec304c Release v4.4.4 (#989)
+```
