@@ -230,3 +230,8 @@ HEAD is now at 485e4e32 Release v4.4.5 (#999)
 $ git reset --hard 86ec304cb27d89374913893bc91540cde0c713fc
 HEAD is now at 86ec304c Release v4.4.4 (#989)
 ```
+
+```sh
+$ git reset --hard a5d59a342b7f4d5d1daf5b785326666460ec8a7f
+HEAD is now at a5d59a34 Release v4.4.3 to update MinIO
+```
