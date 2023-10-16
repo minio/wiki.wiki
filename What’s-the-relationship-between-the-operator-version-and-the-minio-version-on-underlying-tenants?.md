@@ -18,3 +18,10 @@ To help document the mapping of Operator and MinIO
 ### How to obtain the mapping:
 
 1. With git you can go back in history and look at the mapping in file: `~/operator/examples/kustomization/base/tenant.yaml` where `image` is being hardcoded.
+
+### Saved commits:
+
+```sh
+$ git reset --hard 2245c4ef5559501b762c8e5fec6bcbfa4b1ebf11
+HEAD is now at 2245c4ef Release 5.0.5 (#1619)
+```
