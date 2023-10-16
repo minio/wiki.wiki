@@ -134,3 +134,8 @@ HEAD is now at 18b8323a Release v4.4.21 (#1144)
 $ git reset --hard 1c67740846a1b9456e7aa2e1a630b995560dd636
 HEAD is now at 1c677408 Release v4.4.20 (#1139)
 ```
+
+```sh
+$ git reset --hard 774288a07ff449d46ab83a52e1ae0190e7762874
+HEAD is now at 774288a0 revert back console-ui to v0.16.3
+```
