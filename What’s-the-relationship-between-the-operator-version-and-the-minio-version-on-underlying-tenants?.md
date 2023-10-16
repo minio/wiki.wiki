@@ -218,3 +218,8 @@ HEAD is now at 34e4bdca initialize http transport once for all client calls (#10
 $ git reset --hard 86a57b52888ed6826b45cb3cde63fac991fc6c0e
 HEAD is now at 86a57b52 Release v4.4.6 (#1006)
 ```
+
+```sh
+$ git reset --hard 485e4e32fe910279f0bc13bf41c32d0e5e451639
+HEAD is now at 485e4e32 Release v4.4.5 (#999)
+```
