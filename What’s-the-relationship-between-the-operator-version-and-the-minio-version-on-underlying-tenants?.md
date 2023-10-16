@@ -4,7 +4,7 @@ To help document the mapping of Operator and MinIO
 
 ### Mapping:
 
-* `v5.0.10` -> `TBD`
+* `v5.0.10` -> `RELEASE.2023-10-07T15-07-38Z`
 * `v5.0.2` -> `RELEASE.2023-03-24T21-41-23Z`
 * `v4.5.8` -> `RELEASE.2023-01-12T02-06-16Z`
 * `v4.5.7` -> `RELEASE.2023-01-12T02-06-16Z`
