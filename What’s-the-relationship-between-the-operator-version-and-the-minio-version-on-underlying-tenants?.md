@@ -28,6 +28,7 @@ To help document the mapping of Operator and MinIO
 * `v4.4.27` -> `RELEASE.2022-07-26T00-53-03Z`
 * `v4.4.26` -> `RELEASE.2022-07-17T15-43-14Z`
 * `v4.4.25` -> `RELEASE.2022-06-20T23-13-45Z`
+* `v4.4.24` -> `RELEASE.2022-06-17T02-00-35Z`
 
 ### How to obtain the mapping:
 
