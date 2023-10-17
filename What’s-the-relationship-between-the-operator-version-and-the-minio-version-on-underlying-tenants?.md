@@ -326,3 +326,8 @@ HEAD is now at 31460bbb update to v4.2.14
 $ git reset --hard 8b6f93a3b72249ffb81b6c8746c9e02caf70649b
 HEAD is now at 8b6f93a3 fix: Wrong env variable for logsearch api token (#867)
 ```
+
+```sh
+$ git reset --hard f2aa5dcfe762d9db626741492c6e483a5a21a419
+HEAD is now at f2aa5dcf Release v4.2.12 (#861)
+```
