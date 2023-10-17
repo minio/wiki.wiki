@@ -362,3 +362,8 @@ HEAD is now at 454cd2ae Release v4.2.8 (#829)
 $ git reset --hard cd2c3513e58b99689e983c1eeb9f97588fad39d7
 HEAD is now at cd2c3513 Release v4.2.7 (#826)
 ```
+
+```sh
+$ git reset --hard eb78c83adef02e451ad725f1dccd9aeefa647b83
+HEAD is now at eb78c83a mount configuration secret to '/tmp/minio-config' (#824)
+```
