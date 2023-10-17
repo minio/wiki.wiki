@@ -80,6 +80,7 @@ To help document the mapping of Operator and MinIO
 * `v4.1.0` -> `RELEASE.2021-09-03T03-56-13Z`
 * `v4.0.0` -> `RELEASE.2021-02-24T18-44-45Z`
 * `3.0.0` -> `RELEASE.2020-07-22T00-26-33Z`
+* `2.0.0` -> `RELEASE.2020-05-08T02-40-49Z`
 
 ### How to obtain the mapping:
 
@@ -415,4 +416,9 @@ HEAD is now at 7a67adcf update goreleaser arch, support darwin kubectl
 ```sh
 $ git reset --hard 26762d65da84d128b6c339dca36240492d521ef6
 HEAD is now at 26762d65 update image to latest (#190)
+```
+
+```sh
+$ git reset --hard 9cc7f5794566e22a6231eaa58518eb102b39cfb5
+HEAD is now at 9cc7f579 simplify docker image build locally
 ```
