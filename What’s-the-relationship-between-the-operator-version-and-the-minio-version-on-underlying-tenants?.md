@@ -410,3 +410,8 @@ HEAD is now at e6137c01 update to v4.1.0
 $ git reset --hard 7a67adcff9014ec4dde7de805e968a467d360e95
 HEAD is now at 7a67adcf update goreleaser arch, support darwin kubectl
 ```
+
+```sh
+$ git reset --hard 26762d65da84d128b6c339dca36240492d521ef6
+HEAD is now at 26762d65 update image to latest (#190)
+```
