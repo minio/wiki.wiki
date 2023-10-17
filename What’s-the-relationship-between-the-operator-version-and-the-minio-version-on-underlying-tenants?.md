@@ -55,6 +55,7 @@ To help document the mapping of Operator and MinIO
 * `v4.4.0` -> `RELEASE.2022-01-04T07-41-07Z`
 * `v4.3.9` -> `RELEASE.2021-12-27T07-23-18Z`
 * `v4.3.8` -> `RELEASE.2021-12-20T22-07-16Z`
+* `v4.3.7` -> `RELEASE.2021-11-09T03-21-45Z`
 
 ### How to obtain the mapping:
 
@@ -265,4 +266,9 @@ HEAD is now at 0a5ade1c update dependencies for minio/pkg, minio/madmin-go and m
 ```sh
 $ git reset --hard 5e2de6169a64b2a1fd302aa3133ee05c6929957a
 HEAD is now at 5e2de616 Release v4.3.8 (#927)
+```
+
+```sh
+$ git reset --hard 5bdac84d0e06db297d7406d52c3d4d1c72b5769b
+HEAD is now at 5bdac84d Release v4.3.7
 ```
