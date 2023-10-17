@@ -70,6 +70,7 @@ To help document the mapping of Operator and MinIO
 * `v4.2.10` -> `RELEASE.2021-09-15T04-54-25Z`
 * `v4.2.9` -> `RELEASE.2021-09-15T04-54-25Z`
 * `v4.2.8` -> `RELEASE.2021-09-15T04-54-25Z`
+* `v4.2.7` -> `RELEASE.2021-09-03T03-56-13Z`
 
 ### How to obtain the mapping:
 
