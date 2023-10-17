@@ -77,6 +77,7 @@ To help document the mapping of Operator and MinIO
 * `v4.2.3` -> `RELEASE.2021-09-03T03-56-13Z`
 * `v4.2.1` -> `RELEASE.2021-09-03T03-56-13Z`
 * `v4.2.0` -> `RELEASE.2021-09-03T03-56-13Z`
+* `v4.1.0` -> `RELEASE.2021-09-03T03-56-13Z`
 
 ### How to obtain the mapping:
 
@@ -397,4 +398,9 @@ HEAD is now at 41df82b4 Release v4.2.1 (#781)
 ```sh
 $ git reset --hard cd04d97d5f0a071119cda7c2ab98b701557fe797
 HEAD is now at cd04d97d Release v4.2.0 (#774)
+```
+
+```sh
+$ git reset --hard e6137c01e091257d7cabd51341831186e15fb9e5
+HEAD is now at e6137c01 update to v4.1.0
 ```
