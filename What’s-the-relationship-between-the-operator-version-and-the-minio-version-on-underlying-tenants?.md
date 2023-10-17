@@ -64,6 +64,7 @@ To help document the mapping of Operator and MinIO
 * `v4.3.1` -> `RELEASE.2021-10-06T23-36-31Z`
 * `v4.3.0` -> `RELEASE.2021-10-06T23-36-31Z`
 * `v4.2.14` -> `RELEASE.2021-10-06T23-36-31Z`
+* `v4.2.13` -> `RELEASE.2021-10-06T23-36-31Z`
 
 ### How to obtain the mapping:
 
@@ -319,4 +320,9 @@ HEAD is now at c0d39f44 Release v4.3.0 (#878)
 ```sh
 $ git reset --hard 31460bbbc4b7bd3f24ed41c73e9e5dfdc73eacf6
 HEAD is now at 31460bbb update to v4.2.14
+```
+
+```sh
+$ git reset --hard 8b6f93a3b72249ffb81b6c8746c9e02caf70649b
+HEAD is now at 8b6f93a3 fix: Wrong env variable for logsearch api token (#867)
 ```
