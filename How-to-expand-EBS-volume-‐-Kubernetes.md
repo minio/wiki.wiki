@@ -130,6 +130,14 @@ If you see the EBS volume in EC2 console, will notice the EBS volume is already 
 
 Wait for the volume to be `In-use` state again before continue.
 
+You will notice the PVC is already resized when listing the pvc.
+
+```
+kubectl get pvc data0-minio-tenant-1-pool-0-0 -n minio-tenant-1     
+NAME                            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+data0-minio-tenant-1-pool-0-0   Bound    pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58   300Gi      RWO            gp2            64m
+```
+
 ## Get a shell in the container
 
 Get container ID from the pod description
