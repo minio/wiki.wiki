@@ -1,9 +1,79 @@
 ## Increase EBS volume size
 
-TODO
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/step3-increase-size-of-data-volume.html
 
-Edit PVC, increase desired size
+Identify the Pod volumes to increase size
+Example:  we will increase volumes on pod `minio-tenant-1-pool-0-0`
+
+```
+kubectl get pods -n <tenant namespace>
+NAME                      READY   STATUS    RESTARTS   AGE
+minio-tenant-1-pool-0-0   2/2     Running   0          27m
+minio-tenant-1-pool-0-1   2/2     Running   0          58m
+minio-tenant-1-pool-0-2   2/2     Running   0          58m
+```
+
+Get the PVC's of the pod
+
+```
+kubectl get pod -n <tenant namespace> minio-tenant-1-pool-0-0 -ojson | yq ".spec.volumes.[] | select(.persistentVolumeClaim != null) | .persistentVolumeClaim.claimName"
+data0-minio-tenant-1-pool-0-0
+data1-minio-tenant-1-pool-0-0
+```
+
+Get PVC volume name
+
+```
+kubectl  get pvc data0-minio-tenant-1-pool-0-0 -n minio-tenant-1 -ojson | yq .spec.volumeName
+pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58
+```
+
+(optional) Identify the EBS volume in EC2 console, note current size (171 GiB)
+<img width="1403" alt="Screenshot 2023-10-26 at 6 41 03 PM" src="https://github.com/minio/wiki/assets/1334362/a77ab385-505e-4953-bbc8-d17d8932c59e">
+
+
+Edit PVC, increase desired size modifying the `.spec.resources.requests.storage` field.
+
+In this example notice how the `storage` field was set now to `300Gi`
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    pv.kubernetes.io/bind-completed: "yes"
+    pv.kubernetes.io/bound-by-controller: "yes"
+    volume.beta.kubernetes.io/storage-provisioner: ebs.csi.aws.com
+    volume.kubernetes.io/selected-node: ip-192-168-171-82.ec2.internal
+    volume.kubernetes.io/storage-provisioner: ebs.csi.aws.com
+  creationTimestamp: "2023-10-27T00:04:39Z"
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    v1.min.io/console: minio-tenant-1-console
+    v1.min.io/pool: pool-0
+    v1.min.io/tenant: minio-tenant-1
+  name: data0-minio-tenant-1-pool-0-0
+  namespace: minio-tenant-1
+  resourceVersion: "19501"
+  uid: 236fb796-7d8a-49f9-ab74-e2eacf554c58
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: "300Gi"
+  storageClassName: gp2
+  volumeMode: Filesystem
+  volumeName: pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58
+status:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 171Gi
+  phase: Bound
+
+
+
 
 ## Get a shell in the container
 
