@@ -1,3 +1,32 @@
+## Enable increase EBS PVC's
+
+Extend Volumes size is supported only if the CSI driver allows Volume Expansion, EBS CSI Driver actually allows it, but some storage classes like gp2 will requite to enable this capacity.
+
+First, Edit the ecs storage class
+
+```
+kubectl edit storageclass gp2
+```
+
+Add (or modify the `allowVolumeExpansion: true` property.
+
+```yaml
+allowVolumeExpansion: true
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  ...
+  name: gp2
+  resourceVersion: "29138"
+  uid: cedf08cf-f91e-404f-b79a-349701265b19
+parameters:
+  fsType: ext4
+  type: gp2
+provisioner: kubernetes.io/aws-ebs
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer
+```
+
 ## Increase EBS volume size
 
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/step3-increase-size-of-data-volume.html
