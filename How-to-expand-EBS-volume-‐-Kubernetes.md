@@ -159,14 +159,14 @@ Create Centos repo to install utilities
 ```sh
 cat <<EOF >> /etc/yum.repos.d/centos.repo
 [base-8]
-name=CentOS 8 - $basearch - Base
-baseurl=http://mirrors.kernel.org/centos/8-stream/BaseOS/$basearch/os/
+name=CentOS 8 - x86_64- Base
+baseurl=http://mirrors.kernel.org/centos/8-stream/BaseOS/x86_64/os/
 gpgcheck=1
 enabled=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-Official
 [appstream-8]
-name=CentOS 8 - $basearch - AppStream
-baseurl=http://mirrors.kernel.org/centos/8-stream/AppStream/$basearch/os/
+name=CentOS 8 - x86_64- AppStream
+baseurl=http://mirrors.kernel.org/centos/8-stream/AppStream/x86_64/os/
 gpgcheck=1
 enabled=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-Official
@@ -174,6 +174,10 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-Official
 Download GPG keys
 
 `curl -L https://www.centos.org/keys/RPM-GPG-KEY-CentOS-Official -o /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-Official`
+
+Update repos metadata
+
+`microdnf update`
 
 Install utilities
 
