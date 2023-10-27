@@ -138,13 +138,34 @@ NAME                            STATUS   VOLUME                                 
 data0-minio-tenant-1-pool-0-0   Bound    pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58   300Gi      RWO            gp2            64m
 ```
 
-## Get a shell in the container
+Finally the volume will be already available with new size, EBS CSI will expand the volume and the filesystem as well, you can verify it on the events of the PVC.
+
+```
+ubectl describ pvc data0-minio-tenant-1-pool-0-0 -n minio-tenant-1
+...
+Events:
+  Type     Reason                      Age                   From                              Message
+  ----     ------                      ----                  ----                              -------
+  Normal   ExternalExpanding           13m                   volume_expand                     CSI migration enabled for kubernetes.io/aws-ebs; waiting for external resizer to expand the pvc
+  Warning  VolumeResizeFailed          13m                   external-resizer ebs.csi.aws.com  resize volume "pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58" by resizer "ebs.csi.aws.com" failed: rpc error: code = DeadlineExceeded desc = context deadline exceeded
+  Warning  VolumeResizeFailed          10m (x9 over 12m)     external-resizer ebs.csi.aws.com  resize volume "pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58" by resizer "ebs.csi.aws.com" failed: rpc error: code = Internal desc = Could not resize volume "vol-03be92ce20e489e48": rpc error: code = Internal desc = Could not modify volume "vol-03be92ce20e489e48": volume "vol-03be92ce20e489e48" in OPTIMIZING state, cannot currently modify
+  Normal   Resizing                    6m55s (x11 over 13m)  external-resizer ebs.csi.aws.com  External resizer is resizing volume pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58
+  Normal   FileSystemResizeRequired    6m52s                 external-resizer ebs.csi.aws.com  Require file system resize of volume on node
+  Normal   FileSystemResizeSuccessful  5m45s                 kubelet                           MountVolume.NodeExpandVolume succeeded for volume "pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58" ip-192-168-171-82.ec2.internal
+```
+
+## Growt partition and filesystem
+
+Is unlikelly that EBS would require que following, since EBS will take care of it, But will keep instructions to growth partition and filesystem for other CSI drivers that might require a manual expansion.
 
 Get container ID from the pod description
 
-`kubectl describe pod <podname> -n <tenant namespace>`
+```
+kubectl get pods/minio-tenant-1-pool-0-0 -n minio-tenant-1 -ojson | yq '.status.containerStatuses[] | select(.name == "minio") | .containerID' 
+containerd://6dd2eb22f485fc0463528acb1a409a0b211e344c412908c8db527519f2da9e54
+```
 
-Get a shell in the host node, once in the host:
+Get a shell to the host machine that have the minio container running. Once in the host:
 
 List containers in kubernetes
 
