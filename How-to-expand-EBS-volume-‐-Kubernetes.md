@@ -34,7 +34,6 @@ NAME            PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      A
 gp2 (default)   kubernetes.io/aws-ebs   Delete          WaitForFirstConsumer   true                   145m
 ```
 
-
 ## Increase EBS volume size
 
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/step3-increase-size-of-data-volume.html
@@ -108,7 +107,22 @@ status:
   capacity:
     storage: 171Gi
   phase: Bound
+```
 
+If you list the PVC will notice size haven't changed (yet)
+
+```
+kubectl get pvc data0-minio-tenant-1-pool-0-0 -n minio-tenant-1
+NAME                            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+data0-minio-tenant-1-pool-0-0   Bound    pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58   171Gi      RWO            gp2            57m
+```
+
+Describe the pvc, you will notice in events the EBS drive is on `OPTIMIZING` state, it means it's being already resized.
+
+```
+ Normal   Resizing               118s (x8 over 2m32s)  external-resizer ebs.csi.aws.com                                                          External resizer is resizing volume pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58
+  Warning  VolumeResizeFailed     116s (x7 over 2m20s)  external-resizer ebs.csi.aws.com                                                          resize volume "pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58" by resizer "ebs.csi.aws.com" failed: rpc error: code = Internal desc = Could not resize volume "vol-03be92ce20e489e48": rpc error: code = Internal desc = Could not modify volume "vol-03be92ce20e489e48": volume "vol-03be92ce20e489e48" in OPTIMIZING state, cannot currently modify
+```
 
 
 
