@@ -26,6 +26,14 @@ provisioner: kubernetes.io/aws-ebs
 reclaimPolicy: Delete
 volumeBindingMode: WaitForFirstConsumer
 ```
+List the storage class, notice the `ALLOWVOLUMEEXPANSION` is `true`.
+
+```
+kubectl get storageclass gp2                  
+NAME            PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+gp2 (default)   kubernetes.io/aws-ebs   Delete          WaitForFirstConsumer   true                   145m
+```
+
 
 ## Increase EBS volume size
 
