@@ -124,7 +124,11 @@ Describe the pvc, you will notice in events the EBS drive is on `OPTIMIZING` sta
   Warning  VolumeResizeFailed     116s (x7 over 2m20s)  external-resizer ebs.csi.aws.com                                                          resize volume "pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58" by resizer "ebs.csi.aws.com" failed: rpc error: code = Internal desc = Could not resize volume "vol-03be92ce20e489e48": rpc error: code = Internal desc = Could not modify volume "vol-03be92ce20e489e48": volume "vol-03be92ce20e489e48" in OPTIMIZING state, cannot currently modify
 ```
 
+If you see the EBS volume in EC2 console, will notice the EBS volume is already 300 GiB, in `optimizing` state.
 
+<img width="1233" alt="Screenshot 2023-10-26 at 7 08 08 PM" src="https://github.com/minio/wiki/assets/1334362/91f67261-afc1-4a97-9caf-172e482e4791">
+
+Wait for the volume to be `In-use` state again before continue.
 
 ## Get a shell in the container
 
