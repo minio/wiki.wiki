@@ -1,3 +1,5 @@
+# EBS
+
 ## Enable increase EBS PVC's
 
 Extend Volumes size is supported only if the CSI driver allows Volume Expansion, EBS CSI Driver actually allows it, but some storage classes like gp2 will requite to enable this capacity.
@@ -154,9 +156,15 @@ Events:
   Normal   FileSystemResizeSuccessful  5m45s                 kubelet                           MountVolume.NodeExpandVolume succeeded for volume "pvc-236fb796-7d8a-49f9-ab74-e2eacf554c58" ip-192-168-171-82.ec2.internal
 ```
 
+# Other CSI Drivers
+
 ## Growt partition and filesystem
 
-Is unlikelly that EBS would require que following, since EBS will take care of it, But will keep instructions to growth partition and filesystem for other CSI drivers that might require a manual expansion.
+Is unlikelly that EBS would require que following, since EBS will take care of it. However other CSI with the capacity ALLOWEXPANSION could lack the step of growt the filesystem, for that hipotetikal scenario is this section.
+
+To grown the partition and filesystem we will need the utilities to do so, the following are the instructions to install the utilities in the minio container.
+
+## Install the tools
 
 Get container ID from the pod description
 
@@ -203,6 +211,8 @@ Update repos metadata
 Install utilities
 
 `microdnf install cloud-utils-growpart xfsprogs --nodocs`
+
+## Growt partition
 
 List block devices
 
