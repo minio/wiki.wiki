@@ -19,3 +19,7 @@ Error: Drive https://celis-pool-0-2.celis-hl.celis.svc.cluster.local:9000/export
        1: cmd/server-main.go:611:cmd.serverMain()
 ERROR Unable to initialize backend: Prefix access is denied: .minio.sys/pool.bin
 ```
+
+### MinIO Version:
+
+* quay.io/minio/minio@sha256:ac727c1d3d54dda5dddb687f7304ece600237792e01a73d134e129e3c5c26dae
