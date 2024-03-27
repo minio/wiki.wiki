@@ -9,7 +9,7 @@ This document provides steps to be used for setting up MinIO and Prometheus in k
 $ kind create cluster --config kind-config.yaml
 ```
 
-where content of kind-confog.yaml is
+where content of kind-config.yaml is
 
 ```yaml
 kind: Cluster
@@ -147,7 +147,7 @@ $ until kubectl get servicemonitors --all-namespaces ; do date; sleep 1; echo ""
 $ kubectl create -f manifests/
 ```
 
-wait for all the pods under namepspace `monitoring` to come up
+wait for all the pods under namespace `monitoring` to come up
 
 ```sh
 $ kubectl get pods -n monitoring
@@ -202,7 +202,7 @@ $ kubectl create secret generic additional-scrape-configs --from-file=prometheus
 $ kubectl apply -f additional-scrape-configs.yaml -n monitoring
 ```
 
-Finally, edit the prometheus Custom Resource to use this additional scrape configuration
+Finally, edit the prometheus `Custom Resource` to use this additional scrape configuration
 
 ```sh
 $ kubectl edit prometheus -n monitoring
