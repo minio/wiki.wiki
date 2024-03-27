@@ -4,7 +4,7 @@ This document provides steps to be used for setting up MinIO and Prometheus in k
 
 ### Steps
 
-####1. Create a k8s cluster using KIND
+#### 1. Create a k8s cluster using KIND
 ```sh
 $ kind create cluster --config kind-config.yaml
 ```
@@ -22,7 +22,7 @@ nodes:
   - role: worker
 ```
 
-####2. Deploy MinIO operator using kubectl MinIO plugin
+#### 2. Deploy MinIO operator using kubectl MinIO plugin
 
 ```sh
 $ kubectl minio init
@@ -48,7 +48,7 @@ tenant1-ss-0-2   2/2     Running   0          96m
 tenant1-ss-0-3   2/2     Running   0          96m
 ```
 
-####4. Deploy a debug pod for running `mc` and communicating with MinIO server
+#### 4. Deploy a debug pod for running `mc` and communicating with MinIO server
 
 ```sh
 $ kubectl apply -f debug-pod.yaml
@@ -74,7 +74,7 @@ spec:
   restartPolicy: Always
 ```
 
-####5. Setup debug pod with `mc` and create alias
+#### 5. Setup debug pod with `mc` and create alias
 
 ```sh
 $ kubectl exec -it ubuntu-pod -- bash
@@ -137,7 +137,7 @@ Pools:
 16 drives online, 0 drives offline
 ```
 
-####6. Deploy prometheus operator
+#### 6. Deploy prometheus operator
 
 ```sh
 $ git clone https://github.com/prometheus-operator/kube-prometheus.git
@@ -170,7 +170,7 @@ prometheus-k8s-1                       2/2     Running   0          83m
 prometheus-operator-5499b7f696-wxk6m   2/2     Running   0          83m
 ```
 
-####7. Create custom additional scrape configuration for getting metrics from MinIO
+#### 7. Create custom additional scrape configuration for getting metrics from MinIO
 
 Create a prometheus config file `prometheus-additional.yaml` with below content
 ```yaml
@@ -235,7 +235,7 @@ spec:
       foo: bar
 ```
 
-####8. Access the prometheus console :+1: 
+#### 8. Access the prometheus console :+1: 
 
 ```sh
 $ kubectl --namespace monitoring port-forward svc/prometheus-k8s 9090
