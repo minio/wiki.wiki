@@ -30,7 +30,7 @@ $ kubectl minio init
 
 make sure kubectl MinIO plugin is locally available and installed
 
-###3. Deploy a MinIO tenant
+### 3. Deploy a MinIO tenant
 
 ```sh
 $ kubectl create ns tenant-ns
