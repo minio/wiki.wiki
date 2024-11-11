@@ -65,7 +65,7 @@ Would you like a YAML "lxd init" pressed to be printed? (yes/no) [default=no]:
 ### Create VMs now
 Create VMs using below commands
 ```
-lxc init images:ubuntu/jammy vm-01 --profile=default -c boot.autostart=true -c security.privileged=true -c security.syscalls.intercept.mount=true -c security.syscalls.intercept.mount.allowed=ext4 -c limits.memory=1024MB -c limits.cpu.allowance=10%
+lxc init ubuntu:22.04 vm-01 --profile=default -c boot.autostart=true -c security.privileged=true -c security.syscalls.intercept.mount=true -c security.syscalls.intercept.mount.allowed=xfs -c limits.memory=1024MB -c limits.cpu.allowance=10%
 
 lxc start vm-01
 ```
