@@ -15,33 +15,33 @@ So, lets get going!!! Follow the below steps...
 ### Install LXD to your host
 LXD is available officially as a `snap` package, so install `snapd` first
 ```
-$ sudo apt install snapd
-$ sudo ln -s /var/lib/snapd/snap /snap
-$ snap version
-$ sudo systemctl restart snapd.service
+sudo apt install snapd
+sudo ln -s /var/lib/snapd/snap /snap
+snap version
+sudo systemctl restart snapd.service
 ```
 Now install `lxd`
 ```
-$ sudo snap install lxd
+sudo snap install lxd
 ```
 
 ### Verify the installation and start LXD
 ```
-$ sudo snap enable lxd
-$ sudo snap services lxd
-$ sudo snap start lxd
+sudo snap enable lxd
+sudo snap services lxd
+sudo snap start lxd
 ```
 
 ### Add your username to the `lxd` group
 ```
-$ sudo usermod -a -G lxd <USERNAME>
-$ id <USERNAME>
-$ newgrp lxd
+sudo usermod -a -G lxd <USERNAME>
+id <USERNAME>
+newgrp lxd
 ```
 
 ### Initialize LXD
 ```
-$ lxd init
+lxd init
 ```
 This would take you through set of questions and most of default ones can be accepted
 ```
@@ -65,26 +65,27 @@ Would you like a YAML "lxd init" pressed to be printed? (yes/no) [default=no]:
 ### Create VMs now
 Create VMs using below commands
 ```
-$ lxc init images:ubuntu/jammy vm-01 --profile=default -c boot.autostart=true -c security.privileged=true -c security.syscalls.intercept.mount=true -c security.syscalls.intercept.mount.allowed=ext4 -c limits.memory=1024MB -c limits.cpu.allowance=10%
-$ lxc start vm-01
+lxc init images:ubuntu/jammy vm-01 --profile=default -c boot.autostart=true -c security.privileged=true -c security.syscalls.intercept.mount=true -c security.syscalls.intercept.mount.allowed=ext4 -c limits.memory=1024MB -c limits.cpu.allowance=10%
+
+lxc start vm-01
 ```
 Repeat these commands for all 8 VMs.
 Now to make all the IPv4 IPs are in order for the VMs execute the below commands to reset their IPs
 ```
-$ lxc stop vm-01
-$ lxc network attach lxdbr0 vm-01 eth0 eth0
-$ lxc config device set vm-01 eth0 ipv4.address 10.115.111.111
-$ lxc start vm-01
+lxc stop vm-01
+lxc network attach lxdbr0 vm-01 eth0 eth0
+lxc config device set vm-01 eth0 ipv4.address 10.115.111.111
+lxc start vm-01
 ```
 Similarly for other VMs the IPs could be set as 10.115.111.112, 10.115.111.113, ....
 
 ### Create virtual disk images and mount
 Get inside the VMs now and create virtual disk images of 1GiB size and format it using `mkfs.ext4`. Also create a mount path for loopback device from the host
 ```
-$ lxc exec vm-01 bash
-$ truncate -s 1GiB /media/disk.img
-$ mkfs.ext4 /media/disk.img
-$ mkdir /mnt/virtual-disk
+lxc exec vm-01 bash
+truncate -s 1GiB /media/disk.img
+mkfs.ext4 /media/disk.img
+mkdir /mnt/virtual-disk
 ```
 Repeat this for all the VMs
 
@@ -93,18 +94,18 @@ Now we will attach available loopback devices from host to the VMs. These are ju
 Use coammand `sudo losetup -f` for getting a new free loopback device to be used.
 Follow the below steps for attaching and mounting the loop device within VMs
 ```
-$ lxc config device add vm-01 loop-control unix-char path=/dev/loop-control
-$ lxc config device add vm-01 loop4 unix-block path=/dev/loop4
+lxc config device add vm-01 loop-control unix-char path=/dev/loop-control
+lxc config device add vm-01 loop4 unix-block path=/dev/loop4
 ```
 From inside VM mount it now
 ```
-$ lxc exec vm-01 bash
-$ mount -t ext4 -o loop /media/disk.img /mnt/virtual-disk
+lxc exec vm-01 bash
+mount -t ext4 -o loop /media/disk.img /mnt/virtual-disk
 ```
 Repeat this process for all the VMs.
 To verify if mount is successful, run the command as below within the VMs
 ```
-$ mount | grep virtual-disk
+mount | grep virtual-disk
 /media/disk.img on /mnt/virtual-disk type ext4 (rw,realtime)
 ```
 
@@ -113,9 +114,9 @@ Hurray!! our VMs are ready now and we can start MinIO deployment :heart_eyes:
 ### Prepare objects to be loaded to the instance
 We need no of objects created which we would later push to MinIO buckets. Execute the below commands on host node for the same
 ```
-$ mkdir -p $HOME/test-minio-rebal
-$ cd $HOME/test-minio-rebal
-$ for index in {1..4500}; do truncate -s 1M file$index; done
+mkdir -p $HOME/test-minio-rebal
+cd $HOME/test-minio-rebal
+for index in {1..4500}; do truncate -s 1M file$index; done
 ```
 This would create 4500 random files with 1M size each.
 
@@ -123,16 +124,16 @@ This would create 4500 random files with 1M size each.
 On all VMs install MinIO binary
 
 ```
-$ wget -O https://dl.min.io/server/minio/release/linux-amd64/minio
-$ chmod +x minio
-$ mv minio /usr/local/bin
+wget -O https://dl.min.io/server/minio/release/linux-amd64/minio
+chmod +x minio
+mv minio /usr/local/bin
 ```
 
 The MinIO client can be installed on the host itself 
 ```
-$ wget -O https://dl.min.io/client/mc/release/linux-amd64/mc
-$ chmod +x mc
-$ sudo mv mc /usr/local/bin
+wget -O https://dl.min.io/client/mc/release/linux-amd64/mc
+chmod +x mc
+sudo mv mc /usr/local/bin
 ```
 
 ### Start MinIO instance and load objects
@@ -164,7 +165,7 @@ $ lxc list
 
 Now start a MinIO instance using the first four VMs as below. This command should be run from inside all 4 VMs.
 ```
-$ minio server http://10.49.238.{61...64}/mnt/virtual-disk/disk{1...4}
+minio server http://10.49.238.{61...64}/mnt/virtual-disk/disk{1...4}
 ```
 Once instance is stabilised, create an `mc` alias for the cluster as below
 ```
@@ -173,13 +174,13 @@ mc alias set ALIAS http://10.49.238.61:9000 minioadmin minioadmin
 
 We are ready to load object to the cluster now. Run the below command for the same
 ```
-$ mc mb ALIAS/test-bucket
-$ mc cp $HOME/test-minio-rebal/* ALIAS/test-bucket
+mc mb ALIAS/test-bucket
+mc cp $HOME/test-minio-rebal/* ALIAS/test-bucket
 ```
 You may see errors towards end that not more space left on disk and that's fine as cluster is now loaded to the limit with objects.
 Wait for few secs and verify that objects are loaded to the pool.
 ```
-$ mc admin info ALIAS --json | jq -r '.info.pools'
+mc admin info ALIAS --json | jq -r '.info.pools'
 {                                                                                                               
   "0": {                                                                                                               
     "0": {                                                                                                               
@@ -199,11 +200,11 @@ Note: Nos are symbolic and cane be different in actual run.
 ### Extend the cluster and trigger rebalance
 We are good to extend the cluster now with new set of nodes. Stop MiniIO processes on first 4 VMs and now from all 8 run the following command
 ```
-$ minio server http://10.49.238.{61...64}/mnt/virtual-disk/disk{1...4} http://10.49.238.{65...68}/mnt/virtual-disk/disk{1...4}
+minio server http://10.49.238.{61...64}/mnt/virtual-disk/disk{1...4} http://10.49.238.{65...68}/mnt/virtual-disk/disk{1...4}
 ```
 Let the cluster stabilize and check if new pools is added
 ```
-$ mc admin info ALIAS --json | jq -r '.info.pools'
+mc admin info ALIAS --json | jq -r '.info.pools'
 {
   "0":
     "0": {                                                                                                                                                                   
@@ -231,11 +232,11 @@ $ mc admin info ALIAS --json | jq -r '.info.pools'
 ```
 Now safely you can rung the rebalance on the cluster
 ```
-$ mc admin rebalance start ALIAS
+mc admin rebalance start ALIAS
 ```
 You can track the status of running rebalance as below
 ```
-$ mc admin rebalance status ALIAS
+mc admin rebalance status ALIAS
 Per-pool usage:
 ┌─────────┬────────┐
 │ Pool-0  │ Pool-1 │
@@ -247,7 +248,7 @@ Time: 11.40798155s (52.794879439s to completion)
 ```
 Once rebalance is completed and no more objects to move, you should be able to verify the same as below
 ```
-$ mc admin info ALIAS --json | jq -r '.info.pools'
+mc admin info ALIAS --json | jq -r '.info.pools'
 {
   "0": {
     "0": {
